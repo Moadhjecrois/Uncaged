@@ -16,7 +16,7 @@ Réalisé dans le cadre d'un projet pédagogique avec un élève de Bac Pro CIEL
 
 ### Récupération et conversion vidéo
 
-Nous avons travaillé sur une caméra **SAILU WBF01** afin de récupérer les enregistrements présents sur sa carte SD.
+Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les enregistrements présents sur sa carte SD.
 
 L'analyse a porté sur plus de **500 Go de données**, dont une grande partie des enregistrements ne contenait pas d'oiseaux réellement filmés.
 
