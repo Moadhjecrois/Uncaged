@@ -31,7 +31,7 @@ L’analyse de la politique de confidentialité de l’application Bird Lover r�
 Dans un contexte éducatif, ces limitations soulèvent des questions fondamentales de protection des données, de cybersécurité, d’interopérabilité et de souveraineté numérique.
 
 
-Le projet Uncaged entend apporter une réponse concrète à ces problématiques par l’ingénierie inversée, l’utilisation de standards ouverts, le développement de logiciels libres et la maîtrise locale des traitements et des données.
+Le projet Uncaged entend apporter une réponse concrète à ces problématiques par l’ingénierie inversée, l’utilisation de standards ouverts et de logiciels libres et la maîtrise locale des traitements et des données.
 
 
 ### Problématiques identifiées
