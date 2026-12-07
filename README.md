@@ -46,6 +46,8 @@ Nous avons utilisé **Qwen 3.8 27B**, exécuté localement avec LM Studio Bionic
 
 Cette utilisation privilégie les modèles locaux et la maîtrise de nos données.
 
+![Qwen](./Images/qwen_image.jpg)
+
 ## Problématiques rencontrées
 
 Le travail sur les enregistrements et leur traitement a nécessité de résoudre plusieurs problèmes techniques :
