@@ -25,11 +25,13 @@ Le projet a été tenu dans le cadre d'un stage réalisé par Moadh Kamel au Lyc
 
 ### Récupération et conversion vidéo
 
-![Proprietaire](./Images/video-inaccessible.jpg)
+![Proprietaire](./Images/image_pc_erreur.jpg)
 
 Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les enregistrements présents sur sa carte SD.
 
 L'analyse a porté sur plus de **500 Go de données**, dont une grande partie des enregistrements ne contenait pas d'oiseaux filmés (la vaste majorité contenait des faux-positifs - mouvements d'arbres, élèves passant au loin, employé remplissant la mangeoire, ...).
+
+![Faux positif](./Images/faux_positif.jpg)
 
 Nous avons notamment :
 - Identifié le format propriétaire `.media`.
@@ -43,6 +45,8 @@ Nous avons notamment :
 Nous avons utilisé **Qwen 3.8 27B**, exécuté localement avec LM Studio Bionic, pour nous assister dans l'analyse des enregistrements et l'identification des séquences présentant un intérêt pour l'observation des oiseaux.
 
 Cette utilisation privilégie les modèles locaux et la maîtrise de nos données.
+
+![Qwen](./Images/qwen_image.jpg)
 
 ## Problématiques rencontrées
 
@@ -68,6 +72,8 @@ Le travail sur les enregistrements et leur traitement a nécessité de résoudre
 ## Caméra Sanilu BF002
 
 Dans le cadre du projet Uncaged, le matériel étudié est une caméra connectée destinée à l’observation des oiseaux, commercialisée par la marque suisse Sanilu. Conçue pour être intégrée à une mangeoire, elle dispose d’une alimentation autonome sur batterie, d’une connexion Wi-Fi, d’un système de détection de mouvement et d’un dispositif de vision nocturne. Son fonctionnement repose sur un environnement logiciel propriétaire associé à l’application Bird Lover.
+
+![Carte mère](./Images/carte_mere.jpg)
 
 ### Identification du matériel
 
