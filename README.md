@@ -12,6 +12,11 @@ Uncaged est un projet d'ingénierie inversée visant à reprendre le contrôle d
 
 Mené avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux, Électronique), ce projet pédagogique s’appuie sur l’exploration matérielle, l’analyse des firmwares et le développement de solutions 100 % libres. Il permet de mobiliser des compétences en électronique, en programmation embarquée et en cybersécurité, tout en promouvant la liberté numérique, le partage des connaissances et l’indépendance technologique.
 
+## Équipe du projet
+
+- **Matthieu Farcot** — Développeur senior et responsable du projet, Lycée Louis de Cormontaigne, Metz.
+- **Moadh Kamel** — Développeur junior, élève de première Bac Pro CIEL, Lycée Louis de Cormontaigne, Metz.
+
 ## Travaux réalisés
 
 ### Récupération et conversion vidéo
@@ -53,17 +58,6 @@ Le travail sur les enregistrements et leur traitement a nécessité de résoudre
 - **Qwen 3.8 27B** — Modèle d'intelligence artificielle.
 - **H.265 / HEVC** — Codec vidéo d'origine.
 
-## Équipe du projet
-
-- **Matthieu Farcot** — Développeur senior et responsable du projet, Lycée Louis de Cormontaigne, Metz.
-- **Moadh Kamel** — Développeur junior, élève de première Bac Pro CIEL, Lycée Louis de Cormontaigne, Metz.
-
----
-
-*Uncaged — Notre matériel. Notre code. Notre liberté.*
-## Equipe du projet
-- Matthieu Farcot — Développeur senior et responsable du projet, Lycée Louis de Cormontaigne, Metz
-- Moadh Kamel — Développeur junior, Élève de première Bac Pro CIEL, Lycée Louis de Cormontaigne, Metz
 
 ## Caméra Sanilu BF002
 
