@@ -19,6 +19,10 @@ Mené avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux
 
 ## Travaux réalisés
 
+Le projet a été tenu dans le cadre d'un stage réalisé par Moadh Kamel au Lycée réalisé en décembre 2026. Il a été réalisé en deux temps :
+1. récupération des fichiers videos rendus volontairement illisibles par le concepteur de la solution matérielle afin de pouvoir les exploiter de différentes manière (notamment des cours de SVT)
+2. modification complète de la caméra (avec un firmware libre) afin de l'affranchir de l'écosystème propriétaire imposé
+
 ### Récupération et conversion vidéo
 
 Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les enregistrements présents sur sa carte SD.
