@@ -2,4 +2,12 @@
 
 Projet d'Ingénierie Inversée appliquée au projet PIAF (Projet d'Intelligence Artificielle appliquée à la Faune).
 
-Our hardware - Our Code - Our Freedom
+Notre matériel – Notre code – Notre liberté.
+
+## Objectif du projet
+
+Projet d’ingénierie inversée appliquée au projet PIAF (Projet d’Intelligence Artificielle appliquée à la Faune), Uncaged vise à reprendre le contrôle de caméras connectées en s’affranchissant des logiciels propriétaires et des services cloud imposés par les fabricants. Mené avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux, Électronique), ce projet pédagogique s’appuie sur l’exploration matérielle, l’analyse des firmwares et le développement de solutions 100 % libres. Il permet de mobiliser des compétences en électronique, en programmation embarquée et en cybersécurité, tout en promouvant la liberté numérique, le partage des connaissances et l’indépendance technologique.
+
+## Equipe du projet
+- Senior developper & Project Manager- Matthieu Farcot (Lycée Louis de Cormontaigne)
+- Junior developper  - Moahd Kamel (1ere Bac Pro CIEL, Lycée Louis de Cormontaigne)
