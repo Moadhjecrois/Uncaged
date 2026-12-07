@@ -10,7 +10,7 @@
 
 Uncaged est un projet d'ingénierie inversée visant à reprendre le contrôle de caméras connectées, en s'affranchissant des logiciels propriétaires et des services cloud imposés par les fabricants.
 
-Réalisé dans le cadre d'un projet pédagogique avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux, Électronique), il repose sur l'analyse matérielle et logicielle d'équipements dédiés à l'observation de la faune.
+Mené avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux, Électronique), ce projet pédagogique s’appuie sur l’exploration matérielle, l’analyse des firmwares et le développement de solutions 100 % libres. Il permet de mobiliser des compétences en électronique, en programmation embarquée et en cybersécurité, tout en promouvant la liberté numérique, le partage des connaissances et l’indépendance technologique.
 
 ## Travaux réalisés
 
@@ -18,7 +18,7 @@ Réalisé dans le cadre d'un projet pédagogique avec un élève de Bac Pro CIEL
 
 Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les enregistrements présents sur sa carte SD.
 
-L'analyse a porté sur plus de **500 Go de données**, dont une grande partie des enregistrements ne contenait pas d'oiseaux réellement filmés.
+L'analyse a porté sur plus de **500 Go de données**, dont une grande partie des enregistrements ne contenait pas d'oiseaux filmés (la vaste majorité contenait des faux-positifs - mouvements d'arbres, élèves passant au loin, employé remplissant la mangeoire, ...).
 
 Nous avons notamment :
 - Identifié le format propriétaire `.media`.
