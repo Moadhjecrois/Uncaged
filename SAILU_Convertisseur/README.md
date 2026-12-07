@@ -104,12 +104,13 @@ Les fichiers originaux ne sont pas modifiés par le processus de conversion. Il 
 ## Licence
 
 
-# Matthieu Farcot : Développeur senior et responsable du projet
-#                    Lycée Louis de Cormontaigne – Metz
-# Moadh Kamel      : Développeur junior, élève de première Bac Pro CIEL
-#                    Lycée Louis de Cormontaigne – Metz
-#
-# Année : 2026
-# Licence : GNU Affero General Public License v3.0 (AGPL-3.0-only)
-# SPDX-License-Identifier: AGPL-3.0-only
+Matthieu Farcot : Développeur senior et responsable du projet
+                   Lycée Louis de Cormontaigne – Metz
+
+Moadh Kamel      : Développeur junior, élève de première Bac Pro CIEL
+                   Lycée Louis de Cormontaigne – Metz
+
+Année : 2026
+Licence : GNU Affero General Public License v3.0 (AGPL-3.0-only)
+SPDX-License-Identifier: AGPL-3.0-only
 © 2026 Moadh KAMEL — Tous droits réservés.
