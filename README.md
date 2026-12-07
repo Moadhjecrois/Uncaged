@@ -31,6 +31,8 @@ Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les en
 
 L'analyse a porté sur plus de **500 Go de données**, dont une grande partie des enregistrements ne contenait pas d'oiseaux filmés (la vaste majorité contenait des faux-positifs - mouvements d'arbres, élèves passant au loin, employé remplissant la mangeoire, ...).
 
+![Faux positif](./Images/faux_positif.jpg)
+
 Nous avons notamment :
 - Identifié le format propriétaire `.media`.
 - Analysé la structure des fichiers vidéo.
@@ -68,6 +70,8 @@ Le travail sur les enregistrements et leur traitement a nécessité de résoudre
 ## Caméra Sanilu BF002
 
 Dans le cadre du projet Uncaged, le matériel étudié est une caméra connectée destinée à l’observation des oiseaux, commercialisée par la marque suisse Sanilu. Conçue pour être intégrée à une mangeoire, elle dispose d’une alimentation autonome sur batterie, d’une connexion Wi-Fi, d’un système de détection de mouvement et d’un dispositif de vision nocturne. Son fonctionnement repose sur un environnement logiciel propriétaire associé à l’application Bird Lover.
+
+![Carte mère](./Images/carte_mere.jpg)
 
 ### Identification du matériel
 
