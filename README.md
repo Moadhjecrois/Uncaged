@@ -25,7 +25,7 @@ Le projet a été tenu dans le cadre d'un stage réalisé par Moadh Kamel au Lyc
 
 ### Récupération et conversion vidéo
 
-![Proprietaire](./Images/video-inaccessible.png)
+![Proprietaire](./Images/video-inaccessible.jpg)
 
 Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les enregistrements présents sur sa carte SD.
 
