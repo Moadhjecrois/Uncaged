@@ -25,6 +25,8 @@ Le projet a été tenu dans le cadre d'un stage réalisé par Moadh Kamel au Lyc
 
 ### Récupération et conversion vidéo
 
+![Logo](./Format _ flux -video-inaccessible.png)
+
 Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les enregistrements présents sur sa carte SD.
 
 L'analyse a porté sur plus de **500 Go de données**, dont une grande partie des enregistrements ne contenait pas d'oiseaux filmés (la vaste majorité contenait des faux-positifs - mouvements d'arbres, élèves passant au loin, employé remplissant la mangeoire, ...).
