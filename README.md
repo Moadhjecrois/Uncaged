@@ -126,7 +126,21 @@ Dans le cadre du projet Uncaged, le matériel étudié est une caméra connecté
 | Communication USB | Aucun périphérique détecté lors des essais |
 | Firmware alternatif envisagé | OpenIPC / Thingino |
 
-> **État des investigations :** les références exactes du processeur, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash restent à confirmer par l’analyse du circuit imprimé. Les caractéristiques commerciales et les hypothèses matérielles ne constituent pas toutes des mesures vérifiées sur l’exemplaire étudié.
+**État des investigations :** les références exactes du processeur, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash restent à confirmer par l’analyse du circuit imprimé. Les caractéristiques commerciales et les hypothèses matérielles ne constituent pas toutes des mesures vérifiées sur l’exemplaire étudié.
+
+## Pourquoi libérer cette caméra ?
+
+L’analyse de la politique de confidentialité de l’application Bird Lover révèle un périmètre de collecte de données dépassant largement les besoins d’un dispositif d’observation de la faune : informations relatives aux applications installées sur le smartphone, géolocalisation, données d’utilisation, personnalisation publicitaire et possibilité de transferts internationaux de données.
+
+
+À ces enjeux de confidentialité s’ajoutent des contraintes techniques : firmware propriétaire, formats vidéo fermés, absence d’interfaces ouvertes documentées et dépendance aux services du fabricant.
+
+
+Dans un contexte éducatif, ces limitations soulèvent des questions fondamentales de protection des données, de cybersécurité, d’interopérabilité et de souveraineté numérique.
+
+
+Le projet Uncaged entend apporter une réponse concrète à ces problématiques par l’ingénierie inversée, l’utilisation de standards ouverts, le développement de logiciels libres et la maîtrise locale des traitements et des données.
+
 
 ### Problématiques identifiées
 
