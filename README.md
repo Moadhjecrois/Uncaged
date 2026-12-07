@@ -22,7 +22,7 @@ Mené avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux
 
 ![Logo App](./Images/logo_bird_lover.jpg)
 
-L’analyse de la politique de confidentialité de l’application Bird Lover révèle un périmètre de collecte de données dépassant largement les besoins d’un dispositif d’observation de la faune : informations relatives aux applications installées sur le smartphone, géolocalisation, données d’utilisation, personnalisation publicitaire et possibilité de transferts internationaux de données.
+L’analyse de la (politique de confidentialité de l’application Bird Lover)[https://qin.tuyacn.com/app-agreement/en/979367405/v1.0.0/1/smart/app/package/979367405/privacyUrl_1654071894161.html] révèle un périmètre de collecte de données dépassant largement les besoins d’un dispositif d’observation de la faune : informations relatives aux applications installées sur le smartphone, géolocalisation, données d’utilisation, personnalisation publicitaire et possibilité de transferts internationaux de données.
 
 
 À ces enjeux de confidentialité s’ajoutent des contraintes techniques : firmware propriétaire, formats vidéo fermés, absence d’interfaces ouvertes documentées et dépendance aux services du fabricant.
