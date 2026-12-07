@@ -17,6 +17,55 @@ Mené avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux
 - **Matthieu Farcot** — Développeur senior et responsable du projet, Lycée Louis de Cormontaigne, Metz.
 - **Moadh Kamel** — Développeur junior, élève de première Bac Pro CIEL, Lycée Louis de Cormontaigne, Metz.
 
+## Pourquoi libérer cette caméra ?
+
+
+![Logo App](./Images/logo_bird_lover.jpg)
+
+L’analyse de la politique de confidentialité de l’application Bird Lover révèle un périmètre de collecte de données dépassant largement les besoins d’un dispositif d’observation de la faune : informations relatives aux applications installées sur le smartphone, géolocalisation, données d’utilisation, personnalisation publicitaire et possibilité de transferts internationaux de données.
+
+
+À ces enjeux de confidentialité s’ajoutent des contraintes techniques : firmware propriétaire, formats vidéo fermés, absence d’interfaces ouvertes documentées et dépendance aux services du fabricant.
+
+
+Dans un contexte éducatif, ces limitations soulèvent des questions fondamentales de protection des données, de cybersécurité, d’interopérabilité et de souveraineté numérique.
+
+
+Le projet Uncaged entend apporter une réponse concrète à ces problématiques par l’ingénierie inversée, l’utilisation de standards ouverts, le développement de logiciels libres et la maîtrise locale des traitements et des données.
+
+
+### Problématiques identifiées
+
+- Dépendance à une application propriétaire.
+- Absence d’interface de programmation ouverte documentée.
+- Difficulté d’exploitation des enregistrements vidéo.
+- Absence d’accès documenté aux flux vidéo locaux.
+- Absence d’accès documenté au système embarqué.
+- Mécanismes de mise à jour du firmware non documentés.
+- Interopérabilité limitée avec des solutions tierces.
+
+### Objectifs techniques d’Uncaged
+
+- Identification et cartographie des composants électroniques.
+- Rétro-ingénierie matérielle et logicielle.
+- Analyse du format vidéo propriétaire `.media`.
+- Développement d’un convertisseur vidéo libre.
+- Extraction et analyse du firmware d’origine.
+- Récupération des flux vidéo locaux.
+- Installation ou développement d’un firmware libre.
+- Suppression des dépendances aux services cloud.
+- Préservation des fonctionnalités de gestion énergétique.
+- Intégration au système d’intelligence artificielle PIAF.
+- Publication du code source et de la documentation technique sous licence libre.
+
+### Ressources techniques
+
+- [Fiche commerciale Sanilu](https://sanilu.ch/products/kamera-zur-vogelbeobachtung)
+- [Dossier de certification FCC – BF002](https://fccid.io/2A5LX-BF002)
+- [Dossier de certification FCC – EC-20](https://fccid.io/2A297EC-20)
+- [Photographies internes du modèle d’origine](https://fccid.io/2A297EC-20/Internal-Photos/Internal-Photos-5539125)
+
+
 ## Travaux réalisés
 
 Le projet a été tenu dans le cadre d'un stage réalisé par Moadh Kamel au Lycée réalisé en décembre 2026. Il a été réalisé en deux temps :
@@ -128,47 +177,3 @@ Dans le cadre du projet Uncaged, le matériel étudié est une caméra connecté
 
 **État des investigations :** les références exactes du processeur, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash restent à confirmer par l’analyse du circuit imprimé. Les caractéristiques commerciales et les hypothèses matérielles ne constituent pas toutes des mesures vérifiées sur l’exemplaire étudié.
 
-## Pourquoi libérer cette caméra ?
-
-L’analyse de la politique de confidentialité de l’application Bird Lover révèle un périmètre de collecte de données dépassant largement les besoins d’un dispositif d’observation de la faune : informations relatives aux applications installées sur le smartphone, géolocalisation, données d’utilisation, personnalisation publicitaire et possibilité de transferts internationaux de données.
-
-
-À ces enjeux de confidentialité s’ajoutent des contraintes techniques : firmware propriétaire, formats vidéo fermés, absence d’interfaces ouvertes documentées et dépendance aux services du fabricant.
-
-
-Dans un contexte éducatif, ces limitations soulèvent des questions fondamentales de protection des données, de cybersécurité, d’interopérabilité et de souveraineté numérique.
-
-
-Le projet Uncaged entend apporter une réponse concrète à ces problématiques par l’ingénierie inversée, l’utilisation de standards ouverts, le développement de logiciels libres et la maîtrise locale des traitements et des données.
-
-
-### Problématiques identifiées
-
-- Dépendance à une application propriétaire.
-- Absence d’interface de programmation ouverte documentée.
-- Difficulté d’exploitation des enregistrements vidéo.
-- Absence d’accès documenté aux flux vidéo locaux.
-- Absence d’accès documenté au système embarqué.
-- Mécanismes de mise à jour du firmware non documentés.
-- Interopérabilité limitée avec des solutions tierces.
-
-### Objectifs techniques d’Uncaged
-
-- Identification et cartographie des composants électroniques.
-- Rétro-ingénierie matérielle et logicielle.
-- Analyse du format vidéo propriétaire `.media`.
-- Développement d’un convertisseur vidéo libre.
-- Extraction et analyse du firmware d’origine.
-- Récupération des flux vidéo locaux.
-- Installation ou développement d’un firmware libre.
-- Suppression des dépendances aux services cloud.
-- Préservation des fonctionnalités de gestion énergétique.
-- Intégration au système d’intelligence artificielle PIAF.
-- Publication du code source et de la documentation technique sous licence libre.
-
-### Ressources techniques
-
-- [Fiche commerciale Sanilu](https://sanilu.ch/products/kamera-zur-vogelbeobachtung)
-- [Dossier de certification FCC – BF002](https://fccid.io/2A5LX-BF002)
-- [Dossier de certification FCC – EC-20](https://fccid.io/2A297EC-20)
-- [Photographies internes du modèle d’origine](https://fccid.io/2A297EC-20/Internal-Photos/Internal-Photos-5539125)
