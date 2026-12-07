@@ -12,4 +12,4 @@ Projet d’ingénierie inversée appliquée au projet PIAF (Projet d’Intellige
 
 ## Equipe du projet
 - Matthieu Farcot — Développeur senior et responsable du projet, Lycée Louis de Cormontaigne, Metz
-- Moahd Kamel — Développeur junior, Élève de première Bac Pro CIEL, Lycée Louis de Cormontaigne, Metz
+- Moadh Kamel — Développeur junior, Élève de première Bac Pro CIEL, Lycée Louis de Cormontaigne, Metz
