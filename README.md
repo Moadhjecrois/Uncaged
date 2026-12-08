@@ -4,6 +4,29 @@
 
 # UNCAGED
 
+Tout a commencé avec une mangeoire à oiseaux.
+
+
+Dans le cadre du [projet PIAF](https://www.lycee-cormontaigne-metz.fr/2026/06/16/piaf-les-cordees-de-la-reussite-prennent-leur-envol/), le lycée Louis de Cormontaigne de Metz utilise l'intelligence artificielle pour observer et identifier les oiseaux présents dans son environnement.
+
+
+Mais derrière une simple caméra connectée se cache un écosystème propriétaire : formats vidéo non documentés, dépendance au cloud, accès restreint aux flux vidéo et firmware fermé.
+
+
+Comment exploiter pleinement un matériel dont nous ne maîtrisons pas le fonctionnement ?
+
+
+Plutôt que de remplacer la caméra, nous avons décidé de la comprendre, de la démonter, d'analyser ses logiciels et de développer nos propres outils.
+
+
+C'est ainsi qu'est né Uncaged, un projet pédagogique d'ingénierie inversée.
+
+
+Notre ambition : transformer un objet connecté fermé en un dispositif ouvert, documenté, maîtrisable et indépendant des services de son fabricant.
+
+
+**Notre matériel. Notre code. Notre liberté.**
+
 ### Reprendre le contrôle de notre matériel. Libérer notre technologie.
 
 **Projet d'ingénierie inversée appliqué au projet PIAF**  
@@ -45,6 +68,55 @@ Le projet s'inscrit dans une démarche de liberté numérique, de maîtrise des 
 | Exécution IA | Locale |
 
 ---
+
+## Pourquoi libérer cette caméra ?
+
+
+![Logo App](./Images/logo_bird_lover.jpg)
+
+L’analyse de la [politique de confidentialité de l’application Bird Lover](https://qin.tuyacn.com/app-agreement/en/979367405/v1.0.0/1/smart/app/package/979367405/privacyUrl_1654071894161.html)  (lien vérifié le 7 décembre 2026) révèle un périmètre de collecte de données dépassant largement les besoins d’un dispositif d’observation de la faune : informations relatives aux applications installées sur le smartphone, géolocalisation, données d’utilisation, personnalisation publicitaire et possibilité de transferts internationaux de données.
+
+
+À ces enjeux de confidentialité s’ajoutent des contraintes techniques : firmware propriétaire, formats vidéo fermés, absence d’interfaces ouvertes documentées et dépendance aux services du fabricant.
+
+
+Dans un contexte éducatif, ces limitations soulèvent des questions fondamentales de protection des données, de cybersécurité, d’interopérabilité et de souveraineté numérique.
+
+
+Le projet Uncaged entend apporter une réponse concrète à ces problématiques par l’ingénierie inversée, l’utilisation de standards ouverts et de logiciels libres et la maîtrise locale des traitements et des données.
+
+
+### Problématiques identifiées
+
+- Dépendance à une application propriétaire.
+- Absence d’interface de programmation ouverte documentée.
+- Difficulté d’exploitation des enregistrements vidéo.
+- Absence d’accès documenté aux flux vidéo locaux.
+- Absence d’accès documenté au système embarqué.
+- Mécanismes de mise à jour du firmware non documentés.
+- Interopérabilité limitée avec des solutions tierces.
+
+### Objectifs techniques d’Uncaged
+
+- Identification et cartographie des composants électroniques.
+- Rétro-ingénierie matérielle et logicielle.
+- Analyse du format vidéo propriétaire `.media`.
+- Développement d’un convertisseur vidéo libre.
+- Extraction et analyse du firmware d’origine.
+- Récupération des flux vidéo locaux.
+- Installation ou développement d’un firmware libre.
+- Suppression des dépendances aux services cloud.
+- Préservation des fonctionnalités de gestion énergétique.
+- Intégration au système d’intelligence artificielle PIAF.
+- Publication du code source et de la documentation technique sous licence libre.
+
+### Ressources techniques
+
+- [Fiche commerciale Sanilu](https://sanilu.ch/products/kamera-zur-vogelbeobachtung)
+- [Dossier de certification FCC – BF002](https://fccid.io/2A5LX-BF002)
+- [Dossier de certification FCC – EC-20](https://fccid.io/2A297EC-20)
+- [Photographies internes du modèle d’origine](https://fccid.io/2A297EC-20/Internal-Photos/Internal-Photos-5539125)
+
 
 ## Travaux réalisés
 
@@ -129,121 +201,22 @@ Son fonctionnement repose sur un environnement logiciel propriétaire associé �
 
 ### Architecture matérielle et logicielle
 
-Les investigations ont permis d'identifier plusieurs pistes techniques. Certaines restent à confirmer par une analyse matérielle approfondie.
+| Élément | Identification |
+|---|---|
+| SoC (System on Chip) | Ingenic T31 – à confirmer |
+| Architecture processeur | MIPS, si T31 confirmé |
+| Système d’exploitation | Linux embarqué présumé |
+| Écosystème logiciel | Tuya, fortement probable |
+| Firmware | Propriétaire |
+| Application mobile | Bird Lover (iOS / Android) |
+| Format d’enregistrement | `.media` – conteneur propriétaire |
+| Métadonnées | Fichiers `.info` au format JSON |
+| Version du conteneur observée | 3 |
+| Codec vidéo | H.265 / HEVC |
+| Accès RTSP | Non documenté |
+| Accès ONVIF | Non documenté |
+| Communication USB | Aucun périphérique détecté lors des essais |
+| Firmware alternatif envisagé | OpenIPC / Thingino |
 
-| Élément | Identification | État |
-|:---|:---|:---|
-| SoC | Ingenic T31 | À confirmer |
-| Architecture | MIPS | À confirmer |
-| Système | Linux embarqué | Présumé |
-| Écosystème | Tuya | Probable |
-| Firmware | Propriétaire | Identifié |
-| Application | Bird Lover | Identifiée |
-| Conteneur vidéo | `.media` | Analysé |
-| Métadonnées | `.info` JSON | Identifiées |
-| Version du conteneur | 3 | Observée |
-| Codec | H.265 / HEVC | Identifié |
-| RTSP | Non documenté | À étudier |
-| ONVIF | Non documenté | À étudier |
-| Firmware alternatif | OpenIPC / Thingino | À étudier |
+**État des investigations :** les références exactes du processeur, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash restent à confirmer par l’analyse du circuit imprimé. Les caractéristiques commerciales et les hypothèses matérielles ne constituent pas toutes des mesures vérifiées sur l’exemplaire étudié.
 
-> **Note technique :** les références exactes du SoC, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash ne sont pas encore confirmées sur l'exemplaire étudié. Les caractéristiques commerciales ne doivent pas être confondues avec les mesures matérielles.
-
----
-
-## Problématiques techniques rencontrées
-
-Plusieurs difficultés ont nécessité des recherches et des adaptations techniques.
-
-| Problématique | Travail effectué |
-|:---|:---|
-| Format vidéo propriétaire | Analyse de la structure `.media` |
-| En-tête spécifique | Adaptation du traitement avant conversion |
-| Volume important | Traitement de plus de 500 Go |
-| Faux positifs | Identification des séquences sans intérêt |
-| Arborescence complexe | Exploration récursive des dossiers |
-| Formats CSV | Adaptation des traitements AWK |
-| Fins de ligne | Correction des incompatibilités de formats |
-| Gestion mémoire | Optimisation du traitement des transitions vidéo |
-
----
-
-## Technologies utilisées
-
-| Technologie | Utilisation |
-|:---|:---|
-| Python | Automatisation et traitement des fichiers |
-| FFmpeg | Conversion vidéo |
-| FFprobe | Analyse des caractéristiques vidéo |
-| AWK | Traitement et sélection des données |
-| LM Studio Bionic | Exécution locale de modèles IA |
-| Qwen 3.8 27B | Assistance par intelligence artificielle |
-| H.265 / HEVC | Codec vidéo d'origine |
-
----
-
-## Objectifs techniques
-
-Le projet d'ingénierie inversée de la BF002 vise également à étudier les possibilités de remplacement de son environnement logiciel propriétaire.
-
-Les axes de recherche comprennent :
-
-- Identification et cartographie des composants électroniques.
-- Analyse du firmware d'origine.
-- Étude des interfaces de communication.
-- Exploration des possibilités d'accès aux flux vidéo locaux.
-- Recherche d'un firmware libre compatible.
-- Réduction de la dépendance aux services cloud.
-- Préservation des fonctionnalités énergétiques de la caméra.
-- Intégration avec l'environnement d'intelligence artificielle du projet PIAF.
-- Publication des outils et de la documentation technique sous licence libre.
-
----
-
-## Ressources documentaires
-
-Les ressources suivantes ont servi de base aux investigations sur le matériel.
-
-| Ressource | Description |
-|:---|:---|
-| [Sanilu](https://sanilu.ch/products/kamera-zur-vogelbeobachtung) | Fiche commerciale du produit |
-| [FCC – BF002](https://fccid.io/2A5LX-BF002) | Dossier de certification |
-| [FCC – EC-20](https://fccid.io/2A297EC-20) | Dossier du modèle OEM |
-| [Photographies internes](https://fccid.io/2A297EC-20/Internal-Photos/Internal-Photos-5539125) | Documentation photographique du matériel |
-
----
-
-## Équipe du projet
-
-<div align="center">
-
-| Membre | Rôle |
-|:---|:---|
-| **Matthieu Farcot** | Développeur senior et responsable du projet |
-| **Moadh Kamel** | Développeur junior — Élève de première Bac Pro CIEL |
-
-**Lycée Louis de Cormontaigne — Metz**
-
-</div>
-
----
-
-## Licence
-
-Ce projet est distribué sous licence **GNU Affero General Public License v3.0 (AGPL-3.0)**.
-
-Cette licence garantit notamment la liberté d'utiliser, d'étudier, de modifier et de redistribuer le logiciel, y compris dans le cadre de services accessibles par réseau, sous réserve des obligations de la licence.
-
-Consultez le fichier [`LICENSE`](./LICENSE) pour obtenir le texte complet.
-
----
-
-<div align="center">
-
-**UNCAGED**
-
-*Notre matériel. Notre code. Notre liberté.*
-
-Projet PIAF — Lycée Louis de Cormontaigne, Metz
-
-</div>
