@@ -53,6 +53,16 @@ Le travail porte notamment sur l'étude d'une caméra d'observation des oiseaux 
 
 Le projet s'inscrit dans une démarche de liberté numérique, de maîtrise des données et de réutilisation du matériel existant.
 
+## Learning by Hacking — Apprendre en Bidouillant
+
+Uncaged est aussi une expérimentation pédagogique menée au sein du lycée Louis de Cormontaigne de Metz.
+
+Le projet place un élève de Bac Pro CIEL dans une situation réelle de recherche et de développement, confronté à des problématiques techniques pour lesquelles aucune solution prédéfinie n'est disponible.
+
+La démarche repose sur l'expérimentation, l'autonomie, la formulation d'hypothèses, l'analyse des échecs, la documentation technique et le partage des connaissances.
+
+L'objectif n'est pas simplement de faire fonctionner une caméra autrement, mais de comprendre son fonctionnement et d'acquérir les compétences nécessaires pour maîtriser les technologies qui nous entourent.
+
 ## Le projet
 
 | Indicateur | Valeur |
