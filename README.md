@@ -190,7 +190,7 @@ Dans le cadre du projet Uncaged, le matériel étudié est une caméra connecté
 | Format d’enregistrement | `.media` – conteneur propriétaire |
 | Métadonnées | Fichiers `.info` au format JSON |
 | Version du conteneur observée | 3 |
-| Codec vidéo présumé | H.265 / HEVC |
+| Codec vidéo | H.265 / HEVC |
 | Accès RTSP | Non documenté |
 | Accès ONVIF | Non documenté |
 | Communication USB | Aucun périphérique détecté lors des essais |
