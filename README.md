@@ -163,6 +163,55 @@ Cette approche permet de travailler avec les données localement, sans dépendre
 
 ---
 
+## Tutoriel : Utiliser SAILU Converter V4
+
+**SAILU Converter V4** est l'outil développé dans le cadre du projet Uncaged pour scanner une carte microSD (ou un dossier local) et convertir automatiquement les enregistrements propriétaires `.media` au format standard `.mp4`[cite: 1, 7].
+
+### 1. Sélectionner le dossier source
+
+<img src="./Images/tuto_app_01.jpg" alt="Interface d'accueil de SAILU Converter V4" width="100%">
+
+Lancez **SAILU Converter V4**, puis cliquez sur **Choisir la racine** dans l'encadré *Carte SD / Dossier source*[cite: 1].
+
+<img src="./Images/tuto_app_02.jpg" alt="Sélection du dossier dans l'explorateur Windows" width="100%">
+
+Dans la fenêtre de l'explorateur de fichiers, sélectionnez le répertoire contenant les enregistrements (ou la racine de la carte microSD), puis validez en cliquant sur **Sélectionner un dossier**[cite: 2].
+
+### 2. Scanner le dossier
+
+<img src="./Images/tuto_app_03.jpg" alt="Résultat du scan récursif dans SAILU Converter V4" width="100%">
+
+Vérifiez le chemin affiché dans le champ source, puis cliquez sur **SCANNER TOUT LE DOSSIER**[cite: 3].
+
+- Le compteur **Détectées** indique le nombre total de fichiers `.media` trouvés dans l'arborescence[cite: 3, 7].
+- Le **Journal en direct** affiche le chemin du répertoire de sortie prévu (`...\MP4`)[cite: 3].
+
+### 3. Lancer la conversion et suivre l'avancement
+
+<img src="./Images/tuto_app_04.jpg" alt="Lancement de la conversion avec le bouton Convertir tout" width="100%">
+
+Cliquez sur **CONVERTIR TOUT** pour démarrer le traitement par lots[cite: 4].
+
+<img src="./Images/tuto_app_04 (1).png" alt="Barre de progression globale et journal en direct" width="100%">
+
+Pendant l'opération, la **Progression globale**, l'indicateur de trame en cours (ex. `0000.media | frame=29`) et le **Journal en direct** permettent de suivre l'état du traitement en temps réel[cite: 5].
+
+<img src="./Images/tuto_app_05.jpg" alt="Fenêtre de confirmation de fin de conversion" width="100%">
+
+À la fin du traitement, une fenêtre récapitulative affiche le bilan (*Réussies*, *Erreurs*, *Ignorées*)[cite: 6]. Cliquez sur **OK**[cite: 6].
+
+### 4. Récupérer les vidéos MP4
+
+<img src="./Images/tuto_app_06.jpg" alt="Création du sous-dossier MP4 dans le répertoire source" width="100%">
+
+Un sous-dossier **`MP4`** est automatiquement créé dans le répertoire source, sans modifier les fichiers `.media` et `.info` d'origine[cite: 7].
+
+<img src="./Images/tuto_app_final.jpg" alt="Fichiers vidéo convertis au format MP4 et fichier d'état JSON" width="100%">
+
+Ce dossier contient l'ensemble des vidéos converties au format `.mp4` ainsi que le fichier `.sailu_state.json` assurant le suivi des conversions déjà effectuées[cite: 8].
+
+---
+
 ## Matériel étudié : Sanilu BF002
 
 <img src="./Images/carte_mere.jpg" alt="Carte électronique de la caméra BF002" width="100%">
@@ -225,4 +274,3 @@ Son fonctionnement repose sur un environnement logiciel propriétaire associé �
 | Firmware alternatif envisagé | OpenIPC / Thingino |
 
 **État des investigations :** les références exactes du processeur, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash restent à confirmer par l’analyse du circuit imprimé. Les caractéristiques commerciales et les hypothèses matérielles ne constituent pas toutes des mesures vérifiées sur l’exemplaire étudié.
-
