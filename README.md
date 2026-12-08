@@ -2,7 +2,28 @@
 
 **Projet d'ingénierie inversée appliquée au projet PIAF (Projet d'Intelligence Artificielle appliquée à la Faune).**
 
-*Notre matériel – Notre code – Notre liberté.*
+Tout a commencé avec une mangeoire à oiseaux.
+
+
+Dans le cadre du projet PIAF, le lycée Louis de Cormontaigne de Metz utilise l'intelligence artificielle pour observer et identifier les oiseaux présents dans son environnement.
+
+
+Mais derrière une simple caméra connectée se cache un écosystème propriétaire : formats vidéo non documentés, dépendance au cloud, accès restreint aux flux vidéo et firmware fermé.
+
+
+Comment exploiter pleinement un matériel dont nous ne maîtrisons pas le fonctionnement ?
+
+
+Plutôt que de remplacer la caméra, nous avons décidé de la comprendre, de la démonter, d'analyser ses logiciels et de développer nos propres outils.
+
+
+C'est ainsi qu'est né Uncaged, un projet pédagogique d'ingénierie inversée.
+
+
+Notre ambition : transformer un objet connecté fermé en un dispositif ouvert, documenté, maîtrisable et indépendant des services de son fabricant.
+
+
+**Notre matériel. Notre code. Notre liberté.**
 
 ![Logo](./Images/uncaged.jpg)
 
