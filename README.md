@@ -1,6 +1,6 @@
  <div align="center">
 
-<img src="./Images/uncaged.jpg" alt="Logo Uncaged" width="220">
+<img src="./Images/uncaged.jpg" alt="Logo Uncaged" width="440">
 
 # UNCAGED
 
