@@ -63,7 +63,7 @@ Le projet s'inscrit dans une démarche de liberté numérique, de maîtrise des 
 | Codec vidéo identifié | H.265 / HEVC |
 | Format de sortie | MP4 |
 | Traitement vidéo | Python + FFmpeg |
-| IA utilisée | Qwen 3.8 27B |
+| IA locale utilisée (traitement vidéos, ...) | Qwen 3.8 27B |
 | Exécution IA | Locale |
 
 ---
