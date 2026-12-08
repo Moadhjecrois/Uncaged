@@ -1,5 +1,3 @@
- <div align="center">
-
 <img src="./Images/uncaged.jpg" alt="Logo Uncaged" width="440">
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
@@ -9,9 +7,10 @@
 ![Status](https://img.shields.io/badge/Project-Research-orange)
 ![Reverse-Engineering](https://img.shields.io/badge/reverse%20Engineering-orange)
 
+
 # UNCAGED
 
-*Tout a commencé avec une mangeoire à oiseaux.*
+**Tout a commencé avec une mangeoire à oiseaux.**
 
 
 *Dans le cadre du [projet PIAF](https://www.lycee-cormontaigne-metz.fr/2026/06/16/piaf-les-cordees-de-la-reussite-prennent-leur-envol/), le lycée Louis de Cormontaigne de Metz utilise l'intelligence artificielle pour observer et identifier les oiseaux présents dans son environnement.*
@@ -38,9 +37,6 @@
 
 **PIAF = Projet d'Intelligence Artificielle appliquée à la Faune**
 
-
-
-</div>
 
 ---
 
