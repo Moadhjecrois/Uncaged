@@ -36,8 +36,7 @@
 
 ### Reprendre le contrôle de notre matériel. Libérer notre technologie.
 
-**Projet d'ingénierie inversée appliqué au projet PIAF**  
-*Projet d'Intelligence Artificielle appliquée à la Faune*
+**PIAF = Projet d'Intelligence Artificielle appliquée à la Faune**
 
 
 
