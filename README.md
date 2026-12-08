@@ -35,10 +35,9 @@ Notre ambition : transformer un objet connecté fermé en un dispositif ouvert, 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 ![Python](https://img.shields.io/badge/Python-Automatisation-3776AB?logo=python&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg&logoColor=white)
-![AI](https://img.shields.io/badge/AI-Local%20Inference-8B5CF6)
+![AI](https://img.shields.io/badge/AI-Local-8B5CF6)
 ![Status](https://img.shields.io/badge/Project-Research-orange)
 ![Reverse-Engineering](https://img.shields.io/badge/reverse%20Engineering-orange)
-![Local AI](https://img.shields.io/badge/local%20AI-orange)
 
 </div>
 
