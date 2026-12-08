@@ -4,25 +4,25 @@
 
 # UNCAGED
 
-Tout a commencé avec une mangeoire à oiseaux.
+*Tout a commencé avec une mangeoire à oiseaux.*
 
 
-Dans le cadre du [projet PIAF](https://www.lycee-cormontaigne-metz.fr/2026/06/16/piaf-les-cordees-de-la-reussite-prennent-leur-envol/), le lycée Louis de Cormontaigne de Metz utilise l'intelligence artificielle pour observer et identifier les oiseaux présents dans son environnement.
+*Dans le cadre du [projet PIAF](https://www.lycee-cormontaigne-metz.fr/2026/06/16/piaf-les-cordees-de-la-reussite-prennent-leur-envol/), le lycée Louis de Cormontaigne de Metz utilise l'intelligence artificielle pour observer et identifier les oiseaux présents dans son environnement.*
 
 
-Mais derrière une simple caméra connectée se cache un écosystème propriétaire : formats vidéo non documentés, dépendance au cloud, accès restreint aux flux vidéo et firmware fermé.
+*Mais derrière une simple caméra connectée se cache un écosystème propriétaire : formats vidéo non documentés, dépendance au cloud, accès restreint aux flux vidéo et firmware fermé.*
 
 
-Comment exploiter pleinement un matériel dont nous ne maîtrisons pas le fonctionnement ?
+*Comment exploiter pleinement un matériel dont nous ne maîtrisons pas le fonctionnement ?*
 
 
-Plutôt que de remplacer la caméra, nous avons décidé de la comprendre, de la démonter, d'analyser ses logiciels et de développer nos propres outils.
+*Plutôt que de remplacer la caméra, nous avons décidé de la comprendre, de la démonter, d'analyser ses logiciels et de développer nos propres outils.*
 
 
-C'est ainsi qu'est né Uncaged, un projet pédagogique d'ingénierie inversée.
+*C'est ainsi qu'est né Uncaged, un projet pédagogique d'ingénierie inversée.*
 
 
-Notre ambition : transformer un objet connecté fermé en un dispositif ouvert, documenté, maîtrisable et indépendant des services de son fabricant.
+*Notre ambition : transformer un objet connecté fermé en un dispositif ouvert, documenté, maîtrisable et indépendant des services de son fabricant.*
 
 
 **Notre matériel. Notre code. Notre liberté.**
