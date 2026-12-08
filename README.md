@@ -1,160 +1,249 @@
-# Uncaged
+ <div align="center">
 
-**Projet d'ingénierie inversée appliquée au projet PIAF (Projet d'Intelligence Artificielle appliquée à la Faune).**
+<img src="./Images/uncaged.jpg" alt="Logo Uncaged" width="220">
 
-*Notre matériel – Notre code – Notre liberté.*
+# UNCAGED
 
-![Logo](./Images/uncaged.jpg)
+### Reprendre le contrôle de notre matériel. Libérer notre technologie.
 
-## Présentation du projet
+**Projet d'ingénierie inversée appliqué au projet PIAF**  
+*Projet d'Intelligence Artificielle appliquée à la Faune*
 
-Uncaged est un projet d'ingénierie inversée visant à reprendre le contrôle de caméras connectées, en s'affranchissant des logiciels propriétaires et des services cloud imposés par les fabricants.
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+![Python](https://img.shields.io/badge/Python-Automatisation-3776AB?logo=python&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg&logoColor=white)
+![AI](https://img.shields.io/badge/AI-Local%20Inference-8B5CF6)
+![Status](https://img.shields.io/badge/Project-Research-orange)
 
-Mené avec un élève de Bac Pro CIEL (Cybersécurité, Informatique et réseaux, Électronique), ce projet pédagogique s’appuie sur l’exploration matérielle, l’analyse des firmwares et le développement de solutions 100 % libres. Il permet de mobiliser des compétences en électronique, en programmation embarquée et en cybersécurité, tout en promouvant la liberté numérique, le partage des connaissances et l’indépendance technologique. La caméra étant utilisée dans un cadre scolaire, nous devions nous assurer que les conditions générales d'utilisation de la partie Cloud de la solution soit à 100% conforme avec nos attentes en matière de conformité au RGPD.
+**Notre matériel. Notre code. Notre liberté.**
 
-## Équipe du projet
+</div>
 
-- **Matthieu Farcot** — Développeur senior et responsable du projet, Lycée Louis de Cormontaigne, Metz.
-- **Moadh Kamel** — Développeur junior, élève de première Bac Pro CIEL, Lycée Louis de Cormontaigne, Metz.
+---
+
+## À propos
+
+**Uncaged** est un projet d'ingénierie inversée dont l'objectif est de reprendre le contrôle de caméras connectées, en s'affranchissant des logiciels propriétaires et des services cloud imposés par les fabricants.
+
+Développé dans le cadre du projet PIAF, il associe électronique, informatique embarquée, programmation et cybersécurité.
+
+Le travail porte notamment sur l'étude d'une caméra d'observation des oiseaux **Sanilu BF002**, la récupération de ses enregistrements vidéo et l'analyse de son environnement matériel et logiciel.
+
+Le projet s'inscrit dans une démarche de liberté numérique, de maîtrise des données et de réutilisation du matériel existant.
+
+## Le projet en quelques chiffres
+
+| Indicateur | Valeur |
+|:---|:---|
+| Matériel étudié | Sanilu BF002 |
+| Données analysées | Plus de 500 Go |
+| Format propriétaire étudié | `.media` |
+| Codec vidéo identifié | H.265 / HEVC |
+| Format de sortie | MP4 |
+| Traitement vidéo | Python + FFmpeg |
+| IA utilisée | Qwen 3.8 27B |
+| Exécution IA | Locale |
+
+---
 
 ## Travaux réalisés
 
-Le projet a été tenu dans le cadre d'un stage réalisé par Moadh Kamel au Lycée réalisé en décembre 2026. Il a été réalisé en deux temps :
-1. récupération des fichiers videos rendus volontairement illisibles par le concepteur de la solution matérielle afin de pouvoir les exploiter de différentes manière (notamment des cours de SVT)
-2. modification complète de la caméra (avec un firmware libre) afin de l'affranchir de l'écosystème propriétaire imposé
+Le travail effectué en décembre 2026 dans le cadre d'une période de stage au Lycée Louis de Cormontaigne s'est organisé autour de deux axes principaux.
 
-### Récupération et conversion vidéo
+### 01 — Récupération des enregistrements vidéo
 
-![Proprietaire](./Images/image_pc_erreur.jpg)
+<img src="./Images/image_pc_erreur.jpg" alt="Problème de lecture des fichiers vidéo" width="100%">
 
-Nous avons travaillé sur une caméra **SAILU BF002** afin de récupérer les enregistrements présents sur sa carte SD.
+La caméra utilise un format d'enregistrement `.media` qui n'est pas directement exploitable avec les lecteurs vidéo classiques.
 
-L'analyse a porté sur plus de **500 Go de données**, dont une grande partie des enregistrements ne contenait pas d'oiseaux filmés (la vaste majorité contenait des faux-positifs - mouvements d'arbres, élèves passant au loin, employé remplissant la mangeoire, ...).
+Nous avons étudié les fichiers présents sur la carte microSD afin de comprendre leur structure et de récupérer les séquences vidéo.
 
-![Faux positif](./Images/faux_positif.jpg)
+L'analyse a porté sur plus de **500 Go de données**. Une grande partie des enregistrements correspondait à des détections sans intérêt pour l'observation ornithologique : mouvements de végétation, passages à distance ou activités autour de la mangeoire.
 
-Nous avons notamment :
-- Identifié le format propriétaire `.media`.
-- Analysé la structure des fichiers vidéo.
-- Identifié le codec H.265 (HEVC).
-- Développé un programme Python utilisant FFmpeg pour convertir automatiquement les vidéos en MP4.
-- Automatisé la recherche des fichiers dans les sous-dossiers et la centralisation des conversions.
+<img src="./Images/faux_positif.jpg" alt="Exemple de détection sans oiseau" width="100%">
 
-### Intelligence artificielle locale
+**Travaux effectués :**
 
-Nous avons utilisé **Qwen 3.8 27B**, exécuté localement avec LM Studio Bionic, pour nous assister dans l'analyse des enregistrements et l'identification des séquences présentant un intérêt pour l'observation des oiseaux.
+- Identification du format propriétaire `.media`.
+- Analyse de la structure des fichiers.
+- Identification de l'encodage H.265 / HEVC.
+- Identification de l'en-tête spécifique aux fichiers.
+- Développement d'un programme Python utilisant FFmpeg.
+- Conversion automatique des enregistrements en MP4.
+- Exploration récursive des dossiers et sous-dossiers.
+- Centralisation des vidéos converties dans un répertoire dédié.
 
-Cette utilisation privilégie les modèles locaux et la maîtrise de nos données.
+### 02 — Intelligence artificielle locale
 
-![Qwen](./Images/qwen_image.jpg)
+<img src="./Images/qwen_image.jpg" alt="Utilisation de Qwen en local" width="100%">
 
-## Problématiques rencontrées
+Pour accompagner l'analyse des enregistrements, nous avons utilisé un modèle d'intelligence artificielle exécuté localement.
 
-Le travail sur les enregistrements et leur traitement a nécessité de résoudre plusieurs problèmes techniques :
+**Qwen 3.8 27B**, lancé avec LM Studio Bionic, nous a assistés dans le travail d'analyse et d'identification des séquences présentant un intérêt.
 
-- **Format vidéo propriétaire :** les fichiers `.media` n'étaient pas directement lisibles. Nous avons dû analyser leur structure et identifier leur encodage.
-- **En-tête spécifique :** la présence d'un en-tête propre à la caméra nécessitait une adaptation du traitement des fichiers avant leur conversion.
-- **Volume de données important :** plus de 500 Go d'enregistrements à parcourir et à trier, avec beaucoup de séquences inutilisables.
-- **Fichiers et chemins :** gestion des sous-dossiers, des noms de fichiers et des formats de données lors de l'automatisation.
-- **Compatibilité des outils :** adaptation des scripts FFmpeg et AWK pour résoudre des problèmes de formats CSV, de fins de ligne et de nommage des fichiers.
-- **Gestion de la mémoire :** adaptation du traitement des transitions vidéo pour éviter une consommation excessive de RAM.
+Cette approche permet de travailler avec les données localement, sans dépendre systématiquement de services d'intelligence artificielle hébergés à l'extérieur.
 
-## Technologies utilisées
+---
 
-- **Python** — Automatisation et traitement des fichiers.
-- **FFmpeg / FFprobe** — Analyse et conversion vidéo.
-- **AWK** — Traitement et sélection des données.
-- **LM Studio Bionic** — Exécution locale de modèles IA.
-- **Qwen 3.8 27B** — Modèle d'intelligence artificielle.
-- **H.265 / HEVC** — Codec vidéo d'origine.
+## Matériel étudié : Sanilu BF002
 
+<img src="./Images/carte_mere.jpg" alt="Carte électronique de la caméra BF002" width="100%">
 
-## Caméra Sanilu BF002
+La Sanilu BF002 est une caméra connectée conçue pour être intégrée à une mangeoire à oiseaux.
 
-Dans le cadre du projet Uncaged, le matériel étudié est une caméra connectée destinée à l’observation des oiseaux, commercialisée par la marque suisse Sanilu. Conçue pour être intégrée à une mangeoire, elle dispose d’une alimentation autonome sur batterie, d’une connexion Wi-Fi, d’un système de détection de mouvement et d’un dispositif de vision nocturne. Son fonctionnement repose sur un environnement logiciel propriétaire associé à l’application Bird Lover.
+Elle dispose d'une batterie rechargeable, d'une connexion Wi-Fi, d'un système de détection de mouvement et d'un dispositif de vision nocturne.
 
-![Carte mère](./Images/carte_mere.jpg)
+Son fonctionnement repose sur un environnement logiciel propriétaire associé à l'application mobile Bird Lover.
 
-### Identification du matériel
+### Identification
 
-| Caractéristique | Référence |
-|---|---|
-| Marque commerciale | Sanilu |
+| Élément | Information |
+|:---|:---|
+| Marque | Sanilu |
 | Modèle | BF002 |
 | Référence commerciale | 3278 |
 | Fabricant déclaré FCC | Guangdong Pine Lake Technology Co., Ltd. |
-| Modèle OEM d’origine | Fuwei Global EC-20 |
+| Modèle OEM identifié | Fuwei Global EC-20 |
 | FCC ID | `2A5LX-BF002` |
-| FCC ID d’origine | `2A297EC-20` |
+| FCC ID OEM | `2A297EC-20` |
 | Certification canadienne | `30362-BF002` |
 | Pays de fabrication | Chine |
 
 ### Caractéristiques techniques
 
 | Caractéristique | Spécification |
-|---|---|
-| Résolution vidéo | Full HD – 1920 × 1080 pixels |
-| Résolution du capteur | 2 mégapixels |
+|:---|:---|
+| Résolution vidéo | Full HD 1920 × 1080 |
+| Capteur | 2 mégapixels |
 | Champ de vision | 130° |
 | Vision nocturne | 6 LED infrarouges |
-| Détection de mouvement | Capteur infrarouge passif (PIR) |
+| Détection de mouvement | PIR |
 | Détection de luminosité | Oui |
-| Audio | Microphone et haut-parleur intégrés |
+| Audio | Microphone et haut-parleur |
 | Connectivité | Wi-Fi 2,4 GHz |
-| Stockage local | Carte microSD |
-| Batterie | Lithium-ion – 5 200 mAh |
-| Alimentation | 5 V – 2 A |
+| Stockage | Carte microSD |
+| Batterie | Lithium-ion 5 200 mAh |
+| Alimentation | 5 V / 2 A |
 | Connectique | USB-C |
 | Recharge solaire | Compatible |
 
 ### Architecture matérielle et logicielle
 
-| Élément | Identification |
-|---|---|
-| SoC (System on Chip) | Ingenic T31 – à confirmer |
-| Architecture processeur | MIPS, si T31 confirmé |
-| Système d’exploitation | Linux embarqué présumé |
-| Écosystème logiciel | Tuya, fortement probable |
-| Firmware | Propriétaire |
-| Application mobile | Bird Lover (iOS / Android) |
-| Format d’enregistrement | `.media` – conteneur propriétaire |
-| Métadonnées | Fichiers `.info` au format JSON |
-| Version du conteneur observée | 3 |
-| Codec vidéo présumé | H.265 / HEVC |
-| Accès RTSP | Non documenté |
-| Accès ONVIF | Non documenté |
-| Communication USB | Aucun périphérique détecté lors des essais |
-| Firmware alternatif envisagé | OpenIPC / Thingino |
+Les investigations ont permis d'identifier plusieurs pistes techniques. Certaines restent à confirmer par une analyse matérielle approfondie.
 
-> **État des investigations :** les références exactes du processeur, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash restent à confirmer par l’analyse du circuit imprimé. Les caractéristiques commerciales et les hypothèses matérielles ne constituent pas toutes des mesures vérifiées sur l’exemplaire étudié.
+| Élément | Identification | État |
+|:---|:---|:---|
+| SoC | Ingenic T31 | À confirmer |
+| Architecture | MIPS | À confirmer |
+| Système | Linux embarqué | Présumé |
+| Écosystème | Tuya | Probable |
+| Firmware | Propriétaire | Identifié |
+| Application | Bird Lover | Identifiée |
+| Conteneur vidéo | `.media` | Analysé |
+| Métadonnées | `.info` JSON | Identifiées |
+| Version du conteneur | 3 | Observée |
+| Codec | H.265 / HEVC | Identifié |
+| RTSP | Non documenté | À étudier |
+| ONVIF | Non documenté | À étudier |
+| Firmware alternatif | OpenIPC / Thingino | À étudier |
 
-### Problématiques identifiées
+> **Note technique :** les références exactes du SoC, du capteur CMOS, du chipset Wi-Fi et de la mémoire flash ne sont pas encore confirmées sur l'exemplaire étudié. Les caractéristiques commerciales ne doivent pas être confondues avec les mesures matérielles.
 
-- Dépendance à une application propriétaire.
-- Absence d’interface de programmation ouverte documentée.
-- Difficulté d’exploitation des enregistrements vidéo.
-- Absence d’accès documenté aux flux vidéo locaux.
-- Absence d’accès documenté au système embarqué.
-- Mécanismes de mise à jour du firmware non documentés.
-- Interopérabilité limitée avec des solutions tierces.
+---
 
-### Objectifs techniques d’Uncaged
+## Problématiques techniques rencontrées
+
+Plusieurs difficultés ont nécessité des recherches et des adaptations techniques.
+
+| Problématique | Travail effectué |
+|:---|:---|
+| Format vidéo propriétaire | Analyse de la structure `.media` |
+| En-tête spécifique | Adaptation du traitement avant conversion |
+| Volume important | Traitement de plus de 500 Go |
+| Faux positifs | Identification des séquences sans intérêt |
+| Arborescence complexe | Exploration récursive des dossiers |
+| Formats CSV | Adaptation des traitements AWK |
+| Fins de ligne | Correction des incompatibilités de formats |
+| Gestion mémoire | Optimisation du traitement des transitions vidéo |
+
+---
+
+## Technologies utilisées
+
+| Technologie | Utilisation |
+|:---|:---|
+| Python | Automatisation et traitement des fichiers |
+| FFmpeg | Conversion vidéo |
+| FFprobe | Analyse des caractéristiques vidéo |
+| AWK | Traitement et sélection des données |
+| LM Studio Bionic | Exécution locale de modèles IA |
+| Qwen 3.8 27B | Assistance par intelligence artificielle |
+| H.265 / HEVC | Codec vidéo d'origine |
+
+---
+
+## Objectifs techniques
+
+Le projet d'ingénierie inversée de la BF002 vise également à étudier les possibilités de remplacement de son environnement logiciel propriétaire.
+
+Les axes de recherche comprennent :
 
 - Identification et cartographie des composants électroniques.
-- Rétro-ingénierie matérielle et logicielle.
-- Analyse du format vidéo propriétaire `.media`.
-- Développement d’un convertisseur vidéo libre.
-- Extraction et analyse du firmware d’origine.
-- Récupération des flux vidéo locaux.
-- Installation ou développement d’un firmware libre.
-- Suppression des dépendances aux services cloud.
-- Préservation des fonctionnalités de gestion énergétique.
-- Intégration au système d’intelligence artificielle PIAF.
-- Publication du code source et de la documentation technique sous licence libre.
+- Analyse du firmware d'origine.
+- Étude des interfaces de communication.
+- Exploration des possibilités d'accès aux flux vidéo locaux.
+- Recherche d'un firmware libre compatible.
+- Réduction de la dépendance aux services cloud.
+- Préservation des fonctionnalités énergétiques de la caméra.
+- Intégration avec l'environnement d'intelligence artificielle du projet PIAF.
+- Publication des outils et de la documentation technique sous licence libre.
 
-### Ressources techniques
+---
 
-- [Fiche commerciale Sanilu](https://sanilu.ch/products/kamera-zur-vogelbeobachtung)
-- [Dossier de certification FCC – BF002](https://fccid.io/2A5LX-BF002)
-- [Dossier de certification FCC – EC-20](https://fccid.io/2A297EC-20)
-- [Photographies internes du modèle d’origine](https://fccid.io/2A297EC-20/Internal-Photos/Internal-Photos-5539125)
+## Ressources documentaires
+
+Les ressources suivantes ont servi de base aux investigations sur le matériel.
+
+| Ressource | Description |
+|:---|:---|
+| [Sanilu](https://sanilu.ch/products/kamera-zur-vogelbeobachtung) | Fiche commerciale du produit |
+| [FCC – BF002](https://fccid.io/2A5LX-BF002) | Dossier de certification |
+| [FCC – EC-20](https://fccid.io/2A297EC-20) | Dossier du modèle OEM |
+| [Photographies internes](https://fccid.io/2A297EC-20/Internal-Photos/Internal-Photos-5539125) | Documentation photographique du matériel |
+
+---
+
+## Équipe du projet
+
+<div align="center">
+
+| Membre | Rôle |
+|:---|:---|
+| **Matthieu Farcot** | Développeur senior et responsable du projet |
+| **Moadh Kamel** | Développeur junior — Élève de première Bac Pro CIEL |
+
+**Lycée Louis de Cormontaigne — Metz**
+
+</div>
+
+---
+
+## Licence
+
+Ce projet est distribué sous licence **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+
+Cette licence garantit notamment la liberté d'utiliser, d'étudier, de modifier et de redistribuer le logiciel, y compris dans le cadre de services accessibles par réseau, sous réserve des obligations de la licence.
+
+Consultez le fichier [`LICENSE`](./LICENSE) pour obtenir le texte complet.
+
+---
+
+<div align="center">
+
+**UNCAGED**
+
+*Notre matériel. Notre code. Notre liberté.*
+
+Projet PIAF — Lycée Louis de Cormontaigne, Metz
+
+</div>
