@@ -53,7 +53,7 @@ Le travail porte notamment sur l'étude d'une caméra d'observation des oiseaux 
 
 Le projet s'inscrit dans une démarche de liberté numérique, de maîtrise des données et de réutilisation du matériel existant.
 
-## Le projet en quelques chiffres
+## Le projet
 
 | Indicateur | Valeur |
 |:---|:---|
@@ -63,7 +63,7 @@ Le projet s'inscrit dans une démarche de liberté numérique, de maîtrise des 
 | Codec vidéo identifié | H.265 / HEVC |
 | Format de sortie | MP4 |
 | Traitement vidéo | Python + FFmpeg |
-| IA locale utilisée (traitement vidéos, ...) | Qwen 3.8 27B |
+| IA  utilisée (traitement vidéos, ...) | Qwen 3.8 27B |
 | Exécution IA | Locale |
 
 ---
