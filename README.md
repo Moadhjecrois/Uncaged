@@ -38,8 +38,6 @@ Notre ambition : transformer un objet connecté fermé en un dispositif ouvert, 
 ![AI](https://img.shields.io/badge/AI-Local%20Inference-8B5CF6)
 ![Status](https://img.shields.io/badge/Project-Research-orange)
 
-**Notre matériel. Notre code. Notre liberté.**
-
 </div>
 
 ---
