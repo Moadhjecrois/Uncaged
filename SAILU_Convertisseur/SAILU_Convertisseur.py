@@ -63,6 +63,11 @@ LOG_DIR.mkdir(exist_ok=True)
 
 SUPPORTED_FORMAT_MARKER = b"\x00\x00\x00\x01\x40\x01"
 
+# Logo de l'application (placé à côté du script).
+LOGO_PATH = APP_DIR / "logo.jpg"
+# Icône Windows (doit être un fichier .ico généré à partir du logo)
+ICON_PATH = APP_DIR / "logo.ico"
+
 # ============================================================
 # LOGGING
 # ============================================================
@@ -157,6 +162,12 @@ class SAILUConverter:
 
         self.manifest = {}
 
+        # Références pour éviter le garbage collector sur les images.
+        self.logo_image = None
+        self.logo_small = None
+        self.logo_footer = None
+        self.logo_icon = None
+
         self.ffmpeg = (
             shutil.which("ffmpeg")
             or str(APP_DIR / "ffmpeg.exe")
@@ -165,6 +176,9 @@ class SAILUConverter:
         if not Path(self.ffmpeg).is_file():
             self.ffmpeg = None
 
+        # On applique l'icône de la fenêtre AVANT de créer l'interface
+        self.set_window_icon()
+
         self.create_interface()
 
         self.root.after(100, self.process_events)
@@ -172,9 +186,85 @@ class SAILUConverter:
         logger.info("=" * 60)
         logger.info("Démarrage de %s", APP_NAME)
         logger.info("FFmpeg : %s", self.ffmpeg)
+        logger.info("Logo : %s", LOGO_PATH)
 
         if not self.ffmpeg:
             self.log("FFmpeg introuvable.")
+
+    # ========================================================
+    # ICÔNE DE LA FENÊTRE (Windows)
+    # ========================================================
+
+    def set_window_icon(self):
+        """Configure l'icône de la barre des tâches Windows avec le .ico"""
+        if ICON_PATH.is_file():
+            try:
+                # Sur Windows, iconbitmap avec un .ico est la méthode la plus fiable
+                self.root.iconbitmap(default=str(ICON_PATH))
+                logger.info("Icône Windows (.ico) chargée avec succès.")
+                return
+            except Exception as e:
+                logger.warning("Erreur avec .ico : %s", e)
+
+        # Fallback : Si pas de .ico, on tente avec l'image Pillow
+        logger.info("Pas de logo.ico trouvé, utilisation du fallback.")
+        self.logo_icon = self.load_logo(64)
+        if self.logo_icon is not None:
+            try:
+                self.root.iconphoto(True, self.logo_icon)
+                self.root.wm_iconphoto(True, self.logo_icon)
+            except Exception:
+                pass
+
+    # ========================================================
+    # LOGO (chargement et redimensionnement)
+    # ========================================================
+
+    def load_logo(self, max_height):
+        """Charge et redimensionne le logo de manière très robuste."""
+        if not LOGO_PATH.is_file():
+            print(f"ERREUR : Le fichier {LOGO_PATH} n'existe pas.")
+            logger.error("Logo introuvable : %s", LOGO_PATH)
+            return None
+
+        try:
+            # On force l'utilisation de Pillow (bien meilleur pour les JPG)
+            from PIL import Image, ImageTk
+
+            image = Image.open(LOGO_PATH)
+            
+            # On s'assure que l'image est bien en RGB
+            image = image.convert("RGB")
+
+            # Calcul du redimensionnement
+            ratio = max_height / float(image.height)
+            if ratio < 1:
+                new_width = max(1, int(image.width * ratio))
+                image = image.resize((new_width, max_height), Image.Resampling.LANCZOS)
+
+            print(f"SUCCÈS : Logo chargé ({image.width}x{image.height})")
+            return ImageTk.PhotoImage(image)
+
+        except ImportError:
+            print("ERREUR : Pillow n'est pas installé. Faites 'pip install Pillow'.")
+            logger.warning("Pillow non installé pour le logo.")
+            
+            # Fallback Tkinter basique (si Pillow n'est vraiment pas là)
+            try:
+                image = tk.PhotoImage(file=str(LOGO_PATH))
+                factor = max(1, image.height() // max_height)
+                if factor > 1:
+                    image = image.subsample(factor, factor)
+                return image
+            except Exception as e:
+                print(f"ERREUR Tkinter natif : {e}")
+                logger.error("Erreur Tkinter natif logo : %s", e)
+                return None
+
+        except Exception as e:
+            print(f"ERREUR Pillow : {e}")
+            logger.exception("Impossible de charger le logo avec Pillow.")
+            return None
 
     # ========================================================
     # INTERFACE
@@ -217,51 +307,76 @@ class SAILUConverter:
 
         main.pack(fill="both", expand=True)
 
-        # Header
+        # ====================================================
+        # HEADER avec grand logo
+        # ====================================================
+
+        header = ttk.Frame(main)
+        header.pack(fill="x", pady=(0, 12))
+
+        self.logo_image = self.load_logo(110)
+
+        if self.logo_image is not None:
+
+            ttk.Label(
+                header,
+                image=self.logo_image
+            ).pack(side="left", padx=(0, 18))
+
+        else:
+
+            self.log(
+                "Logo introuvable ou illisible : logo.jpg"
+            )
+
+        header_text = ttk.Frame(header)
+        header_text.pack(side="left", fill="x", expand=True)
 
         ttk.Label(
-            main,
+            header_text,
             text="SAILU Converter",
             style="Title.TLabel"
         ).pack(anchor="w")
 
         ttk.Label(
-            main,
+            header_text,
             text="Advanced camera media recovery and conversion",
             style="Subtitle.TLabel"
-        ).pack(anchor="w", pady=(2, 4))
+        ).pack(anchor="w", pady=(2, 6))
 
         ttk.Label(
-            main,
+            header_text,
             text="Équipe du projet",
             font=("Segoe UI", 9, "bold")
-        ).pack(anchor="w", pady=(4, 0))
+        ).pack(anchor="w")
 
         ttk.Label(
-            main,
+            header_text,
             text="Matthieu Farcot — Développeur senior et responsable du projet",
             font=("Segoe UI", 9)
         ).pack(anchor="w")
 
         ttk.Label(
-            main,
+            header_text,
             text="Moadh Kamel — Développeur junior, élève de première Bac Pro CIEL",
             font=("Segoe UI", 9)
         ).pack(anchor="w")
 
         ttk.Label(
-            main,
+            header_text,
             text="Lycée Louis de Cormontaigne – Metz",
             font=("Segoe UI", 9)
         ).pack(anchor="w")
 
         ttk.Label(
-            main,
+            header_text,
             text="Licence GNU AGPL v3.0",
             font=("Segoe UI", 8, "italic")
-        ).pack(anchor="w", pady=(0, 15))
+        ).pack(anchor="w", pady=(2, 0))
 
-        # Source
+        # ====================================================
+        # SOURCE
+        # ====================================================
 
         source_frame = ttk.LabelFrame(
             main,
@@ -296,7 +411,9 @@ class SAILUConverter:
             padx=(8, 0)
         )
 
-        # Actions
+        # ====================================================
+        # ACTIONS
+        # ====================================================
 
         actions = ttk.Frame(main)
         actions.pack(fill="x", pady=10)
@@ -331,7 +448,9 @@ class SAILUConverter:
 
         self.cancel_button.pack(side="right")
 
-        # Statistics
+        # ====================================================
+        # STATISTIQUES
+        # ====================================================
 
         stats = ttk.LabelFrame(
             main,
@@ -354,7 +473,9 @@ class SAILUConverter:
         self.create_stat(stat_grid, "Erreurs", self.error_var, 2)
         self.create_stat(stat_grid, "Ignorées", self.skip_var, 3)
 
-        # Current file
+        # ====================================================
+        # FICHIER ACTUEL
+        # ====================================================
 
         ttk.Label(
             main,
@@ -371,7 +492,9 @@ class SAILUConverter:
             textvariable=self.current_var
         ).pack(anchor="w")
 
-        # Progress
+        # ====================================================
+        # PROGRESSION
+        # ====================================================
 
         ttk.Label(
             main,
@@ -405,7 +528,9 @@ class SAILUConverter:
             textvariable=self.status_var
         ).pack(anchor="w", pady=5)
 
-        # Journal
+        # ====================================================
+        # JOURNAL
+        # ====================================================
 
         log_frame = ttk.LabelFrame(
             main,
@@ -444,10 +569,22 @@ class SAILUConverter:
             yscrollcommand=scrollbar.set
         )
 
-        # Footer
+        # ====================================================
+        # FOOTER avec petit logo
+        # ====================================================
 
         footer = ttk.Frame(main)
         footer.pack(fill="x", pady=5)
+
+        # Petit logo à gauche du footer.
+        self.logo_footer = self.load_logo(28)
+
+        if self.logo_footer is not None:
+
+            ttk.Label(
+                footer,
+                image=self.logo_footer
+            ).pack(side="left", padx=(0, 10))
 
         ttk.Button(
             footer,
