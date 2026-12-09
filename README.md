@@ -1,4 +1,5 @@
 # 🐦 UNCAGED
+
 ### Reprendre le contrôle. Comprendre la technologie. Libérer le matériel.
 
 <p align="center">
@@ -6,7 +7,11 @@
 </p>
 
 <p align="center">
-  <strong>Un projet de recherche, de développement et d'ingénierie inversée appliqué à l'intelligence artificielle et à la faune.</strong>
+  <img src="./Images/educ-gouv.jpg" alt="Ministère de l'Éducation nationale" width="145">
+</p>
+
+<p align="center">
+  <sub>Un projet pédagogique développé dans le cadre du projet PIAF</sub>
 </p>
 
 <p align="center">
@@ -61,18 +66,18 @@ C'est ainsi qu'est né **Uncaged**.
 
 - [1. Le projet](#-1-le-projet)
 - [2. Une démarche pédagogique](#-2-une-démarche-pédagogique)
-- [3. Vue d'ensemble de l'architecture](#-3-vue-densemble-de-larchitecture)
+- [3. Architecture générale](#-3-architecture-générale)
 - [4. Le matériel étudié](#-4-le-matériel-étudié)
-- [5. Récupération et analyse des fichiers vidéo](#-5-récupération-et-analyse-des-fichiers-vidéo)
+- [5. Analyse des fichiers vidéo](#-5-analyse-des-fichiers-vidéo)
 - [6. Intelligence artificielle et reconnaissance des oiseaux](#-6-intelligence-artificielle-et-reconnaissance-des-oiseaux)
 - [7. SAILU Converter V4](#-7-sailu-converter-v4)
-- [8. Reverse engineering : exploration matérielle](#-8-reverse-engineering--exploration-matérielle)
+- [8. Reverse engineering matériel](#-8-reverse-engineering-matériel)
 - [9. Architecture électronique](#-9-architecture-électronique)
-- [10. Firmware et environnement embarqué](#-10-firmware-et-environnement-embarqué)
-- [11. Outils et technologies](#-11-outils-et-technologies)
+- [10. Firmware et système embarqué](#-10-firmware-et-système-embarqué)
+- [11. Technologies utilisées](#-11-technologies-utilisées)
 - [12. Difficultés et enseignements](#-12-difficultés-et-enseignements)
-- [13. État d'avancement et perspectives](#-13-état-davancement-et-perspectives)
-- [14. Équipe du projet](#-14-équipe-du-projet)
+- [13. Perspectives](#-13-perspectives)
+- [14. Équipe](#-14-équipe)
 - [15. Licence et crédits](#-15-licence-et-crédits)
 
 ---
@@ -83,7 +88,7 @@ C'est ainsi qu'est né **Uncaged**.
 
 Il est développé dans le cadre du projet PIAF au lycée Louis de Cormontaigne de Metz.
 
-Le projet s'articule autour de plusieurs domaines techniques :
+Le projet associe plusieurs domaines techniques :
 
 | Domaine | Objectif |
 |---|---|
@@ -92,7 +97,7 @@ Le projet s'articule autour de plusieurs domaines techniques :
 | Traitement vidéo | Récupérer et convertir les enregistrements |
 | Intelligence artificielle | Analyser les images et reconnaître les oiseaux |
 | Automatisation | Développer des outils pour traiter de grandes quantités de données |
-| Cybersécurité | Étudier les communications et les mécanismes logiciels du dispositif |
+| Cybersécurité | Étudier les communications et les mécanismes logiciels |
 | Documentation | Rendre les découvertes accessibles et reproductibles |
 
 L'idée n'est pas simplement de faire fonctionner une caméra différemment.
@@ -140,7 +145,7 @@ Cette démarche permet de travailler sur des compétences concrètes :
 
 ---
 
-# 🏗️ 3. Vue d'ensemble de l'architecture
+# 🏗️ 3. Architecture générale
 
 Pour comprendre Uncaged, il faut d'abord comprendre le parcours d'une vidéo.
 
@@ -156,30 +161,30 @@ Ces enregistrements doivent ensuite être récupérés, convertis et préparés 
                          v
                📷 SANILU BF002
                          |
-                  Capture vidéo
+                   Capture vidéo
                          |
                          v
-                   💾 CARTE SD
+                    💾 CARTE SD
                          |
-                Fichiers .media
+                  Fichiers .media
                          |
                          v
                 🔧 SAILU CONVERTER
                    Python + FFmpeg
                          |
                          v
-                   Fichiers MP4
+                    Fichiers MP4
                          |
                          v
-                🖼️ PRÉPARATION
-                  Images / Frames
+                 🖼️ PRÉPARATION
+                   Extraction frames
                          |
                          v
-                  🤖 IA LOCALE
-                       Qwen
+                    🤖 IA LOCALE
+                        Qwen
                          |
                          v
-                🔍 ANALYSE VISUELLE
+                 🔍 ANALYSE VISUELLE
                          |
              +-----------+-----------+
              |                       |
@@ -192,7 +197,7 @@ Ces enregistrements doivent ensuite être récupérés, convertis et préparés 
              +-----------+-----------+
                          |
                          v
-                📊 RÉSULTATS
+                   📊 RÉSULTATS
               Observation / Étude
 ```
 
@@ -245,7 +250,7 @@ Elle constitue le point de départ de notre travail d'ingénierie inversée.
 | Connectique | USB-C |
 | Recharge solaire | Compatible |
 
-*Ces caractéristiques sont issues des informations disponibles sur le matériel et doivent être distinguées des mesures réalisées directement sur notre exemplaire.*
+*Ces caractéristiques proviennent des informations disponibles sur le matériel et doivent être distinguées des mesures réalisées directement sur notre exemplaire.*
 
 ## Pourquoi étudier cette caméra ?
 
@@ -262,7 +267,7 @@ Nous cherchons notamment à comprendre :
 
 ---
 
-# 🎞️ 5. Récupération et analyse des fichiers vidéo
+# 🎞️ 5. Analyse des fichiers vidéo
 
 ## Le problème des fichiers `.media`
 
@@ -288,7 +293,7 @@ La première étape consiste à examiner le contenu des fichiers, notamment leur
 
 Pour cela, plusieurs outils peuvent être utilisés :
 
-- Hexadecimal editors.
+- Éditeurs hexadécimaux.
 - Format-Hex sous Windows.
 - FFprobe.
 - FFmpeg.
@@ -318,7 +323,7 @@ Le principe du traitement consiste à :
 4. Interpréter correctement les données avec FFmpeg.
 5. Générer un fichier MP4 exploitable.
 
-FFmpeg est particulièrement intéressant puisqu'il permet de manipuler des flux vidéo, d'extraire des images, de convertir des conteneurs et d'analyser les caractéristiques multimédias.
+FFmpeg permet de manipuler des flux vidéo, d'extraire des images, de convertir des conteneurs et d'analyser les caractéristiques multimédias.
 
 Exemple de commande d'analyse :
 
@@ -349,13 +354,13 @@ Les premiers essais ont révélé plusieurs problèmes :
 - Des en-têtes non standards.
 - Des erreurs de décodage.
 - Des différences entre la fréquence d'images demandée et celle réellement présente.
-- Des fichiers qui nécessitent un traitement particulier.
+- Des fichiers nécessitant un traitement particulier.
 
 Ces difficultés ont conduit au développement d'un outil dédié : **SAILU Converter**.
 
 ---
 
-# 🤖 6. Intelligence artificielle : reconnaissance des oiseaux
+# 🤖 6. Intelligence artificielle et reconnaissance des oiseaux
 
 <p align="center">
   <img src="./Images/qwen_image.jpg" alt="Analyse avec Qwen" width="85%">
@@ -392,7 +397,7 @@ C'est cette capacité qui nous intéresse.
 
 Un modèle Qwen compatible avec les images peut recevoir une photographie et produire une description de son contenu.
 
-Par exemple :
+### Exemple d'analyse
 
 **Image envoyée au modèle :**
 
@@ -435,7 +440,7 @@ Identification de l'espèce insuffisamment certaine.
 
 *Cet exemple illustre le type de réponse recherché. Il ne constitue pas un résultat de mesure réellement obtenu.*
 
-## 6.3 Comment fonctionne notre chaîne d'analyse ?
+## 6.3 Comment fonctionne la chaîne d'analyse ?
 
 Une vidéo complète n'est pas nécessairement envoyée directement à un modèle de vision.
 
@@ -498,7 +503,7 @@ Il peut notamment :
 
 Les résultats peuvent être récupérés et organisés pour faciliter leur exploitation.
 
-Par exemple :
+Exemple de structure JSON :
 
 ```json
 {
@@ -751,7 +756,7 @@ permet également de conserver des informations sur les conversions déjà réal
 
 ---
 
-# 🔬 8. Reverse engineering : exploration matérielle
+# 🔬 8. Reverse engineering matériel
 
 Après l'analyse logicielle, nous avons décidé d'étudier directement le matériel.
 
@@ -849,7 +854,7 @@ L'identification de ce composant est importante pour comprendre :
 
 ---
 
-# 💾 10. Firmware et environnement embarqué
+# 💾 10. Firmware et système embarqué
 
 Une caméra connectée ne se limite pas à son circuit électronique.
 
@@ -867,7 +872,7 @@ Cet environnement est généralement constitué de plusieurs couches :
           SYSTÈME EMBARQUÉ
                  |
                  v
-             FIRMWARE
+              FIRMWARE
                  |
           +------+------+
           |             |
@@ -911,7 +916,7 @@ L'objectif est d'abord de documenter précisément le matériel et de comprendre
 
 ---
 
-# 🛠️ 11. Outils et technologies
+# 🛠️ 11. Technologies utilisées
 
 Uncaged utilise plusieurs outils issus de domaines différents.
 
@@ -983,7 +988,7 @@ Ces expérimentations nous ont permis de mieux comprendre plusieurs domaines :
 
 ---
 
-# 🔭 13. État d'avancement et perspectives
+# 🔭 13. Perspectives
 
 Uncaged est un projet évolutif.
 
@@ -1029,17 +1034,17 @@ Le but est de construire une solution cohérente, documentée et évolutive.
 
 ---
 
-# 👥 14. Équipe du projet
+# 👥 14. Équipe
 
 Uncaged est développé dans le cadre du projet PIAF au lycée Louis de Cormontaigne de Metz.
 
-### Matthieu Farcot
+## Matthieu Farcot
 
 **Développeur senior et responsable du projet**
 
 Lycée Louis de Cormontaigne — Metz.
 
-### Moadh Kamel
+## Moadh Kamel
 
 **Développeur junior — Élève de première Bac Pro CIEL**
 
@@ -1101,4 +1106,3 @@ Nous remercions également les communautés open source qui partagent leurs conn
 <p align="center">
   Made with curiosity, code and a little bit of hacking. 🐦
 </p>
-
