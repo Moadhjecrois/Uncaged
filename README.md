@@ -13,7 +13,7 @@
 ![Hardware](https://img.shields.io/badge/Hardware-Reverse%20Engineering-orange)
 ![Status](https://img.shields.io/badge/Status-Research%20%26%20Development-blueviolet)
 
-[Le projet](#1-le-projet) · [Intelligence artificielle](#6-intelligence-artificielle-et-reconnaissance-des-oiseaux) · [SAILU Converter](#7-sailu-converter-v4) · [Hardware](#8-reverse-engineering-matériel) · [Documentation](#15-documentation-licence-et-crédits)
+[Le projet](#1-le-projet) · [Intelligence artificielle](#6-intelligence-artificielle-et-reconnaissance-des-oiseaux) · [SAILU Converter](#7-sailu-converter-v4) · [Hardware](#8-reverse-engineering-matériel) · [Firmware](#11-guide-de-lecture-sauvegarde-et-flashage-du-firmware) · [Documentation](#16-documentation-licence-et-crédits)
 
 ---
 
@@ -53,11 +53,12 @@ Comprendre pour mieux maîtriser. Expérimenter pour mieux apprendre.
 8. [Reverse engineering matériel](#8-reverse-engineering-matériel)
 9. [Architecture électronique](#9-architecture-électronique)
 10. [Firmware et système embarqué](#10-firmware-et-système-embarqué)
-11. [Technologies utilisées](#11-technologies-utilisées)
-12. [Difficultés et enseignements](#12-difficultés-et-enseignements)
-13. [Perspectives](#13-perspectives)
-14. [Équipe](#14-équipe)
-15. [Documentation, licence et crédits](#15-documentation-licence-et-crédits)
+11. [Guide de lecture, sauvegarde et flashage du firmware](#11-guide-de-lecture-sauvegarde-et-flashage-du-firmware)
+12. [Technologies utilisées](#12-technologies-utilisées)
+13. [Difficultés et enseignements](#13-difficultés-et-enseignements)
+14. [Perspectives](#14-perspectives)
+15. [Équipe](#15-équipe)
+16. [Documentation, licence et crédits](#16-documentation-licence-et-crédits)
 
 ---
 
@@ -93,7 +94,8 @@ Nous souhaitons comprendre toute la chaîne technologique : de la capture d'une 
 6. Étudier les faux positifs et améliorer la pertinence des analyses.
 7. Explorer la carte électronique et identifier ses principaux composants.
 8. Étudier les possibilités de sauvegarde et d'analyse du firmware.
-9. Documenter les résultats et partager les connaissances acquises.
+9. Explorer les possibilités offertes par des firmwares alternatifs.
+10. Documenter les résultats et partager les connaissances acquises.
 
 ---
 
@@ -340,8 +342,6 @@ Ces difficultés ont conduit au développement d'un outil dédié : **SAILU Conv
 # 6. Intelligence artificielle et reconnaissance des oiseaux
 
 ![Analyse d'image avec Qwen](./Images/qwen_image.jpg)
-
-C'est l'une des parties les plus intéressantes du projet.
 
 Après avoir récupéré les vidéos, nous pouvons commencer à exploiter leur contenu.
 
@@ -876,7 +876,322 @@ L'objectif est d'abord de documenter précisément le matériel et de comprendre
 
 ---
 
-# 11. Technologies utilisées
+# 11. Guide de lecture, sauvegarde et flashage du firmware
+
+## Projet Uncaged — PIAF
+
+Ce chapitre documente les recherches menées autour de la mémoire Flash SPI de la carte mère `NX-202207-V1.0.7` de la caméra Sanilu BF002.
+
+L'objectif est d'étudier les possibilités de lecture, de sauvegarde du firmware d'origine et, à terme, d'installation d'un firmware libre compatible avec le matériel.
+
+Les projets OpenIPC et Thingino font partie des solutions étudiées.
+
+**Important :** cette documentation décrit une démarche expérimentale. La présence d'un processeur Ingenic T31, la référence exacte de la mémoire Flash et la compatibilité des firmwares doivent être confirmées sur l'exemplaire étudié. Aucune compatibilité avec OpenIPC ou Thingino n'est considérée comme acquise.
+
+## 11.1 Objectif et architecture matérielle
+
+La carte électronique étudiée porte le marquage :
+
+```text
+NX-202207-V1.0.7
+```
+
+Le travail porte sur l'identification de ses principaux composants et de sa mémoire non volatile.
+
+La mémoire Flash SPI peut contenir plusieurs éléments essentiels au fonctionnement de la caméra :
+
+- Le bootloader.
+- Le noyau du système.
+- Le système de fichiers.
+- Les paramètres de configuration.
+- Les données propres au matériel.
+
+Une sauvegarde complète permet de conserver une copie du contenu d'origine avant toute expérimentation.
+
+L'enjeu est de comprendre l'organisation de la mémoire avant d'envisager une modification logicielle.
+
+## 11.2 Matériel et logiciels étudiés
+
+| Équipement | Utilisation |
+|---|---|
+| Carte Sanilu BF002 | Matériel cible de l'étude |
+| Programmateur CH341A | Programmateur USB pour mémoires compatibles |
+| Pince SOIC8 / SOP8 | Interface de test pour mémoire |
+| Câble nappe 8 conducteurs | Liaison entre la pince et l'adaptateur |
+| Adaptateur PCB 2×4 broches | Interface de connexion |
+| Support ZIF | Maintien d'un composant compatible |
+| Support OTS-16-03 | Adaptation de certains composants |
+| PC sous Linux | Environnement de travail |
+| PC sous Windows | Environnement de travail alternatif |
+| flashrom | Outil de lecture et de programmation compatible |
+| NeoProgrammer | Logiciel de programmation sous Windows |
+| AsProgrammer | Autre logiciel de programmation sous Windows |
+
+La référence du composant mémoire doit être identifiée avant de choisir la configuration logicielle et matérielle.
+
+## 11.3 Sécurité et précautions matérielles
+
+La programmation d'une mémoire Flash nécessite de connaître précisément les caractéristiques électriques du composant.
+
+Une mauvaise connexion ou une tension incorrecte peut endommager définitivement la mémoire ou la carte électronique.
+
+Les points suivants sont indispensables :
+
+**Alimentation de la carte**
+
+La batterie et le câble USB-C doivent être déconnectés avant toute intervention sur la mémoire.
+
+La carte ne doit pas être alimentée simultanément par son alimentation normale et par le programmateur.
+
+**Tension logique**
+
+La tension de fonctionnement de la mémoire doit être vérifiée à partir de sa référence et de sa documentation technique.
+
+Le niveau de 3,3 V mentionné dans nos recherches ne doit pas être considéré comme universel pour toutes les puces Flash.
+
+Certains programmateurs CH341A peuvent présenter des différences de conception et de tension sur leurs lignes de données.
+
+Il faut vérifier la compatibilité électrique de l'ensemble du matériel avant toute connexion.
+
+**Risques électriques**
+
+Une mauvaise orientation ou un mauvais contact peut provoquer un court-circuit ou une alimentation incorrecte.
+
+Toute intervention doit être réalisée avec un équipement adapté, un environnement antistatique et un encadrement technique approprié.
+
+**Sauvegarde**
+
+Le firmware d'origine doit être sauvegardé avant toute tentative de modification.
+
+Une seule lecture ne suffit pas à démontrer l'intégrité d'une sauvegarde.
+
+**Compatibilité**
+
+Un firmware destiné à un autre modèle de caméra utilisant un processeur similaire n'est pas nécessairement compatible.
+
+La référence du SoC, la mémoire Flash, le capteur d'image, les périphériques et la disposition des partitions doivent être étudiés.
+
+## 11.4 Identification de la mémoire Flash
+
+La première phase des recherches consiste à identifier précisément le composant mémoire présent sur la carte mère.
+
+Les informations à relever comprennent :
+
+| Information | Objectif |
+|---|---|
+| Fabricant | Identifier le constructeur de la mémoire |
+| Référence | Déterminer le modèle exact |
+| Capacité | Connaître la taille disponible |
+| Boîtier | Identifier le format physique |
+| Tension | Vérifier les caractéristiques électriques |
+| Interface | Confirmer la compatibilité SPI |
+| Documentation | Retrouver la fiche technique officielle |
+
+Des fabricants tels que Winbond ou GigaDevice commercialisent notamment des mémoires Flash SPI.
+
+Les références `W25Q64` et `W25Q128` sont citées comme exemples de composants possibles, et non comme identification confirmée de la mémoire présente sur notre caméra.
+
+## 11.5 Lecture et sauvegarde du firmware d'origine
+
+La lecture de la mémoire constitue une étape essentielle de l'étude.
+
+L'objectif est d'obtenir une image binaire du contenu de la mémoire Flash.
+
+Cette sauvegarde, appelée *dump*, permet de conserver une copie de référence pour les analyses ultérieures.
+
+La démarche documentaire prévoit :
+
+1. Identifier la référence exacte de la mémoire.
+2. Vérifier la compatibilité du programmateur et des interfaces.
+3. Effectuer une première lecture.
+4. Enregistrer le résultat dans un fichier binaire.
+5. Réaliser une seconde lecture indépendante.
+6. Comparer les deux fichiers.
+7. Conserver les sauvegardes dans plusieurs emplacements.
+
+Exemples de noms de fichiers utilisés pour organiser les sauvegardes :
+
+```text
+firmware_origine_01.bin
+firmware_origine_02.bin
+```
+
+### Vérification de l'intégrité
+
+La comparaison des empreintes cryptographiques permet de vérifier que les deux sauvegardes contiennent les mêmes données.
+
+Sous Linux :
+
+```bash
+sha256sum firmware_origine_01.bin
+sha256sum firmware_origine_02.bin
+```
+
+Sous Windows PowerShell :
+
+```powershell
+Get-FileHash .\firmware_origine_01.bin -Algorithm SHA256
+Get-FileHash .\firmware_origine_02.bin -Algorithm SHA256
+```
+
+Les deux empreintes SHA-256 doivent être identiques.
+
+Dans le cas contraire, l'intégrité des sauvegardes n'est pas démontrée et l'analyse doit être suspendue jusqu'à obtention de lectures cohérentes.
+
+La sauvegarde d'origine doit être conservée dans un emplacement sécurisé, séparé du matériel étudié.
+
+## 11.6 Étude des firmwares libres
+
+Deux projets sont particulièrement intéressants dans le cadre de nos recherches.
+
+### OpenIPC
+
+[Site officiel OpenIPC](https://openipc.org/)
+
+OpenIPC est un projet communautaire proposant des solutions de firmware ouvert pour certaines caméras IP.
+
+Le projet vise notamment à donner davantage de contrôle sur les systèmes embarqués et leur fonctionnement.
+
+Pour notre étude, les points à vérifier sont :
+
+- La prise en charge du SoC réellement présent.
+- La compatibilité avec le capteur d'image.
+- La prise en charge du stockage.
+- La gestion des interfaces réseau.
+- La compatibilité du matériel périphérique.
+- La méthode de récupération après un échec de démarrage.
+
+### Thingino
+
+[Site officiel Thingino](https://thingino.com/)
+
+Thingino est un autre projet de firmware alternatif destiné à certains matériels de vidéosurveillance et systèmes embarqués.
+
+Il constitue une piste d'étude complémentaire.
+
+Les recherches portent sur :
+
+- Les processeurs compatibles.
+- Les architectures matérielles prises en charge.
+- Les pilotes disponibles.
+- Les fonctionnalités vidéo.
+- Les interfaces réseau.
+- Les possibilités de personnalisation.
+
+### Comparaison des projets
+
+| Critère | OpenIPC | Thingino |
+|---|---|---|
+| Type de projet | Firmware ouvert | Firmware alternatif |
+| Domaine | Caméras IP | Caméras et systèmes embarqués compatibles |
+| Compatibilité T31 | À vérifier selon la cible | À vérifier selon la cible |
+| Compatibilité BF002 | Non démontrée | Non démontrée |
+| Documentation | Site et dépôt du projet | Site et dépôt du projet |
+| État dans Uncaged | Étude | Étude |
+
+**La présence d'un processeur similaire ne suffit pas à garantir la compatibilité d'un firmware.**
+
+## 11.7 Préparation et validation d'une image firmware
+
+Avant toute tentative de modification, une image firmware doit être vérifiée.
+
+Les informations importantes sont :
+
+- La cible matérielle exacte.
+- La famille du processeur.
+- La capacité de la mémoire.
+- Le format de l'image.
+- La disposition des partitions.
+- La présence des éléments de démarrage.
+- Les éventuelles données propres au capteur et à la connectivité.
+
+Les capacités de 8 Mo et 16 Mo sont mentionnées uniquement comme exemples.
+
+| Capacité nominale | Taille correspondante |
+|---|---:|
+| 8 Mio | 8 388 608 octets |
+| 16 Mio | 16 777 216 octets |
+
+La taille du fichier ne garantit pas sa compatibilité.
+
+Une image peut avoir la bonne taille tout en contenant un bootloader, un noyau ou des partitions incompatibles avec la carte.
+
+Les données de configuration d'origine doivent également être identifiées et préservées lorsque la documentation du projet concerné l'exige.
+
+Aucune image ne doit être considérée comme adaptée uniquement parce qu'elle est destinée à un Ingenic T31.
+
+## 11.8 Réécriture et vérification de la mémoire
+
+La réécriture du firmware constitue une opération distincte de la lecture.
+
+Elle ne doit être envisagée qu'après :
+
+- L'identification confirmée du matériel.
+- La sauvegarde vérifiée du contenu d'origine.
+- La validation de la compatibilité logicielle.
+- La vérification des caractéristiques électriques.
+- L'identification des conditions de récupération en cas d'échec.
+
+Les opérations de programmation de mémoire comportent généralement trois phases :
+
+| Phase | Signification |
+|---|---|
+| Erase | Effacement de la mémoire |
+| Write | Écriture des données |
+| Verify | Comparaison entre les données attendues et les données enregistrées |
+
+Une vérification réussie confirme la correspondance des données écrites avec l'image fournie. Elle ne garantit pas, à elle seule, que la caméra démarrera correctement.
+
+La procédure de flashage sur la Sanilu BF002 reste expérimentale et ne doit pas être présentée comme une opération validée tant qu'un essai complet et documenté n'a pas été réalisé.
+
+## 11.9 Contrôle après intervention
+
+Après toute intervention matérielle, plusieurs éléments doivent être contrôlés avant de remettre le matériel en fonctionnement :
+
+- L'état physique de la carte.
+- L'absence de connecteurs ou de composants endommagés.
+- Le retrait de tous les accessoires de programmation.
+- La conformité du remontage.
+- La disponibilité d'une méthode documentée de diagnostic.
+
+Un éventuel premier démarrage doit être observé à partir d'interfaces connues et documentées.
+
+Les interfaces série UART, lorsqu'elles sont identifiées, peuvent contribuer à l'analyse du démarrage.
+
+La détection réseau peut également être étudiée lorsque le firmware prend en charge les interfaces correspondantes.
+
+Une interface web ne doit pas être considérée comme accessible tant que le démarrage et la configuration réseau n'ont pas été vérifiés.
+
+## 11.10 Checklist de validation
+
+| Statut | Point de contrôle | Condition de validation |
+|---|---|---|
+| [ ] | Identification de la mémoire | Référence exacte relevée |
+| [ ] | Caractéristiques électriques | Compatibilité documentée |
+| [ ] | Alimentation | Batterie et USB-C déconnectés pendant l'intervention |
+| [ ] | Programmateur | Compatibilité vérifiée |
+| [ ] | Sauvegarde initiale | Premier dump conservé |
+| [ ] | Seconde sauvegarde | Deuxième dump indépendant |
+| [ ] | Intégrité | Empreintes SHA-256 identiques |
+| [ ] | Identification du SoC | Référence physique confirmée |
+| [ ] | Firmware alternatif | Compatibilité matérielle documentée |
+| [ ] | Capacité mémoire | Taille et organisation vérifiées |
+| [ ] | Données d'origine | Configuration et informations nécessaires préservées |
+| [ ] | Validation finale | Démarrage et fonctionnement documentés |
+
+## État actuel des recherches
+
+Le travail sur le firmware est une partie exploratoire du projet Uncaged.
+
+Les étapes de documentation matérielle et d'identification des composants constituent des prérequis.
+
+La sauvegarde de référence, l'identification complète des partitions et la validation de la compatibilité d'un firmware alternatif doivent être documentées avant de considérer une installation comme réalisée.
+
+L'objectif est de privilégier une démarche reproductible, mesurable et respectueuse du matériel étudié.
+
+---
+
+# 12. Technologies utilisées
 
 Uncaged utilise plusieurs outils issus de domaines différents.
 
@@ -914,11 +1229,15 @@ Uncaged utilise plusieurs outils issus de domaines différents.
 | Support SOP16 | Support de composants |
 | Adaptateur ZIF | Adaptation et maintien de composants |
 | Adaptateur PCB 2×4 | Interface de connexion |
+| CH341A | Programmateur USB pour mémoires compatibles |
+| flashrom | Outil de lecture et programmation |
+| NeoProgrammer | Logiciel de programmation sous Windows |
+| AsProgrammer | Logiciel de programmation sous Windows |
 | Éditeur hexadécimal | Analyse des données binaires |
 
 ---
 
-# 12. Difficultés et enseignements
+# 13. Difficultés et enseignements
 
 Un projet de recherche ne se déroule pas toujours comme prévu.
 
@@ -933,6 +1252,7 @@ Plusieurs difficultés ont été rencontrées au cours des expérimentations.
 | Déclenchements inutiles | Étude des faux positifs |
 | Identification des composants | Observation et documentation de la carte |
 | Firmware propriétaire | Recherche et analyse de l'environnement embarqué |
+| Compatibilité des firmwares alternatifs | Étude des architectures et des composants requis |
 
 ## Ce que nous avons appris
 
@@ -944,11 +1264,12 @@ Ces expérimentations nous ont permis de mieux comprendre plusieurs domaines :
 - Les possibilités et les limites des modèles multimodaux.
 - Les difficultés liées à la reconnaissance visuelle.
 - L'organisation d'un système électronique embarqué.
+- Les principes de conservation et de sauvegarde des firmwares.
 - La méthodologie de recherche technique.
 
 ---
 
-# 13. Perspectives
+# 14. Perspectives
 
 Uncaged est un projet évolutif.
 
@@ -973,11 +1294,13 @@ Certaines fonctionnalités sont déjà expérimentées, tandis que d'autres néc
 - [ ] Analyse approfondie du firmware.
 - [ ] Identification précise de la mémoire Flash.
 - [ ] Étude des communications réseau.
-- [ ] Validation de la compatibilité avec un firmware alternatif.
+- [ ] Vérification de la compatibilité avec un firmware alternatif.
 - [ ] Amélioration de la chaîne de reconnaissance des oiseaux.
 - [ ] Évaluation de la fiabilité des identifications.
 - [ ] Structuration d'une base de données d'observations.
 - [ ] Automatisation complète du traitement des vidéos.
+- [ ] Documentation des sauvegardes du firmware d'origine.
+- [ ] Évaluation des possibilités offertes par OpenIPC et Thingino.
 
 ## Notre vision
 
@@ -988,13 +1311,14 @@ Certaines fonctionnalités sont déjà expérimentées, tandis que d'autres néc
 3. Analyser les images avec une intelligence artificielle locale.
 4. Identifier les oiseaux avec une fiabilité mesurable.
 5. Conserver et exploiter les observations.
-6. Maîtriser autant que possible le fonctionnement du matériel.
+6. Mieux comprendre le fonctionnement du matériel.
+7. Étudier les possibilités d'utilisation d'un firmware libre compatible.
 
 Le but est de construire une solution cohérente, documentée et évolutive.
 
 ---
 
-# 14. Équipe
+# 15. Équipe
 
 Uncaged est développé dans le cadre du projet PIAF au lycée Louis de Cormontaigne de Metz.
 
@@ -1012,7 +1336,7 @@ Participation au développement des outils, à l'analyse technique, à l'expéri
 
 ---
 
-# 15. Documentation, licence et crédits
+# 16. Documentation, licence et crédits
 
 ## Licence
 
@@ -1043,6 +1367,13 @@ Retrouvez le texte complet :
 | Licence | AGPL-3.0-only |
 | Identifiant SPDX | `AGPL-3.0-only` |
 
+## Remerciements
+
+Nous remercions les personnes qui rendent possible le projet PIAF et les initiatives pédagogiques permettant aux élèves de travailler sur des problématiques techniques réelles.
+
+Nous remercions également les communautés open source qui partagent leurs connaissances, leurs outils et leurs recherches.
+
+---
 
 **UNCAGED — Notre matériel. Notre code. Notre liberté.**
 
