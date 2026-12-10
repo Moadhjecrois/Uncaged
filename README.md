@@ -1,45 +1,25 @@
-# 🐦 UNCAGED
+# UNCAGED
 
 ### Reprendre le contrôle. Comprendre la technologie. Libérer le matériel.
 
-<p align="center">
-  <img src="./Images/uncaged.jpg" alt="Logo Uncaged" width="440">
-</p>
+![Logo officiel Uncaged](./Images/uncaged.jpg)
 
-<p align="center">
-  <img src="./Images/educ-gouv.jpg" alt="Ministère de l'Éducation nationale" width="145">
-</p>
+*Un projet pédagogique développé dans le cadre du projet PIAF.*
 
-<p align="center">
-  <sub>Un projet pédagogique développé dans le cadre du projet PIAF</sub>
-</p>
+[![Licence AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.html)
+![Python](https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg&logoColor=white)
+![AI](https://img.shields.io/badge/AI-Qwen-8B5CF6)
+![Hardware](https://img.shields.io/badge/Hardware-Reverse%20Engineering-orange)
+![Status](https://img.shields.io/badge/Status-Research%20%26%20Development-blueviolet)
 
-<p align="center">
-  <a href="https://www.gnu.org/licenses/agpl-3.0">
-    <img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="Licence AGPL-3.0">
-  </a>
-  <img src="https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg&logoColor=white" alt="FFmpeg">
-  <img src="https://img.shields.io/badge/AI-Qwen-8B5CF6" alt="Intelligence artificielle">
-  <img src="https://img.shields.io/badge/Hardware-Reverse%20Engineering-orange" alt="Reverse Engineering">
-  <img src="https://img.shields.io/badge/Status-Research%20%26%20Development-blueviolet" alt="Research">
-</p>
-
-<p align="center">
-  <a href="#-le-projet">Le projet</a> •
-  <a href="#-intelligence-artificielle--reconnaissance-des-oiseaux">Intelligence artificielle</a> •
-  <a href="#-traitement-vidéo--sailu-converter">Traitement vidéo</a> •
-  <a href="#-reverse-engineering--hardware">Hardware</a> •
-  <a href="#-documentation">Documentation</a>
-</p>
+[Le projet](#1-le-projet) · [Intelligence artificielle](#6-intelligence-artificielle-et-reconnaissance-des-oiseaux) · [SAILU Converter](#7-sailu-converter-v4) · [Hardware](#8-reverse-engineering-matériel) · [Documentation](#15-documentation-licence-et-crédits)
 
 ---
 
-<p align="center">
-  <strong>Tout a commencé avec une mangeoire à oiseaux.</strong>
-</p>
+> **Tout a commencé avec une mangeoire à oiseaux.**
 
-Dans le cadre du projet [PIAF – Projet d'Intelligence Artificielle appliquée à la Faune](https://www.lycee-cormontaigne-metz.fr/2026/06/16/piaf-les-cordees-de-la-reussite-prennent-leur-envol/), le lycée Louis de Cormontaigne de Metz explore les possibilités offertes par l'intelligence artificielle pour observer, identifier et étudier les oiseaux présents dans son environnement.
+Dans le cadre du [projet PIAF – Projet d'Intelligence Artificielle appliquée à la Faune](https://www.lycee-cormontaigne-metz.fr/2026/06/16/piaf-les-cordees-de-la-reussite-prennent-leur-envol/), le lycée Louis de Cormontaigne de Metz explore les possibilités offertes par l'intelligence artificielle pour observer, identifier et étudier les oiseaux présents dans son environnement.
 
 Mais derrière une simple caméra connectée se cache un écosystème technologique beaucoup plus complexe.
 
@@ -55,34 +35,33 @@ C'est ainsi qu'est né **Uncaged**.
 
 > Notre objectif : transformer un objet connecté fermé en un dispositif documenté, exploitable et, autant que possible, indépendant des services de son fabricant.
 
-<p align="center">
-  <strong>Notre matériel. Notre code. Notre liberté.</strong><br>
-  Comprendre pour mieux maîtriser. Expérimenter pour mieux apprendre.
-</p>
+**Notre matériel. Notre code. Notre liberté.**
+
+Comprendre pour mieux maîtriser. Expérimenter pour mieux apprendre.
 
 ---
 
-# 📚 Sommaire
+# Sommaire
 
-- [1. Le projet](#-1-le-projet)
-- [2. Une démarche pédagogique](#-2-une-démarche-pédagogique)
-- [3. Architecture générale](#-3-architecture-générale)
-- [4. Le matériel étudié](#-4-le-matériel-étudié)
-- [5. Analyse des fichiers vidéo](#-5-analyse-des-fichiers-vidéo)
-- [6. Intelligence artificielle et reconnaissance des oiseaux](#-6-intelligence-artificielle-et-reconnaissance-des-oiseaux)
-- [7. SAILU Converter V4](#-7-sailu-converter-v4)
-- [8. Reverse engineering matériel](#-8-reverse-engineering-matériel)
-- [9. Architecture électronique](#-9-architecture-électronique)
-- [10. Firmware et système embarqué](#-10-firmware-et-système-embarqué)
-- [11. Technologies utilisées](#-11-technologies-utilisées)
-- [12. Difficultés et enseignements](#-12-difficultés-et-enseignements)
-- [13. Perspectives](#-13-perspectives)
-- [14. Équipe](#-14-équipe)
-- [15. Licence et crédits](#-15-licence-et-crédits)
+1. [Le projet](#1-le-projet)
+2. [Une démarche pédagogique](#2-une-démarche-pédagogique)
+3. [Architecture générale](#3-architecture-générale)
+4. [Le matériel étudié](#4-le-matériel-étudié)
+5. [Analyse des fichiers vidéo](#5-analyse-des-fichiers-vidéo)
+6. [Intelligence artificielle et reconnaissance des oiseaux](#6-intelligence-artificielle-et-reconnaissance-des-oiseaux)
+7. [SAILU Converter V4](#7-sailu-converter-v4)
+8. [Reverse engineering matériel](#8-reverse-engineering-matériel)
+9. [Architecture électronique](#9-architecture-électronique)
+10. [Firmware et système embarqué](#10-firmware-et-système-embarqué)
+11. [Technologies utilisées](#11-technologies-utilisées)
+12. [Difficultés et enseignements](#12-difficultés-et-enseignements)
+13. [Perspectives](#13-perspectives)
+14. [Équipe](#14-équipe)
+15. [Documentation, licence et crédits](#15-documentation-licence-et-crédits)
 
 ---
 
-# 🔍 1. Le projet
+# 1. Le projet
 
 **Uncaged** est un projet d'ingénierie inversée appliqué aux objets connectés, à l'intelligence artificielle et à l'observation de la biodiversité.
 
@@ -104,7 +83,7 @@ L'idée n'est pas simplement de faire fonctionner une caméra différemment.
 
 Nous souhaitons comprendre toute la chaîne technologique : de la capture d'une image par le capteur jusqu'à son exploitation par un modèle d'intelligence artificielle.
 
-## 🎯 Nos objectifs
+## Nos objectifs
 
 1. Comprendre le fonctionnement de la caméra Sanilu BF002.
 2. Récupérer et exploiter les enregistrements stockés sur sa carte microSD.
@@ -118,7 +97,7 @@ Nous souhaitons comprendre toute la chaîne technologique : de la capture d'une 
 
 ---
 
-# 🧑‍💻 2. Une démarche pédagogique
+# 2. Une démarche pédagogique
 
 ## Learning by Hacking — Apprendre en bidouillant
 
@@ -145,7 +124,7 @@ Cette démarche permet de travailler sur des compétences concrètes :
 
 ---
 
-# 🏗️ 3. Architecture générale
+# 3. Architecture générale
 
 Pour comprendre Uncaged, il faut d'abord comprendre le parcours d'une vidéo.
 
@@ -156,40 +135,40 @@ Ces enregistrements doivent ensuite être récupérés, convertis et préparés 
 ## Architecture générale
 
 ```text
-              🐦 ENVIRONNEMENT NATUREL
+              ENVIRONNEMENT NATUREL
                          |
                          v
-               📷 SANILU BF002
+               CAMÉRA SANILU BF002
                          |
                    Capture vidéo
                          |
                          v
-                    💾 CARTE SD
+                    CARTE SD
                          |
                   Fichiers .media
                          |
                          v
-                🔧 SAILU CONVERTER
+                SAILU CONVERTER
                    Python + FFmpeg
                          |
                          v
                     Fichiers MP4
                          |
                          v
-                 🖼️ PRÉPARATION
-                   Extraction frames
+                   PRÉPARATION
+                  Extraction frames
                          |
                          v
-                    🤖 IA LOCALE
-                        Qwen
+                    IA LOCALE
+                       Qwen
                          |
                          v
-                 🔍 ANALYSE VISUELLE
+                 ANALYSE VISUELLE
                          |
              +-----------+-----------+
              |                       |
              v                       v
-        🐦 Oiseau détecté       ⚠️ Autre élément
+        Oiseau détecté       Autre élément
              |                       |
              v                       v
         Identification         Analyse / Filtrage
@@ -197,7 +176,7 @@ Ces enregistrements doivent ensuite être récupérés, convertis et préparés 
              +-----------+-----------+
                          |
                          v
-                   📊 RÉSULTATS
+                   RÉSULTATS
               Observation / Étude
 ```
 
@@ -217,11 +196,11 @@ Cette architecture représente le fonctionnement général visé par le projet. 
 
 ---
 
-# 📷 4. Le matériel étudié
+# 4. Le matériel étudié
 
-<p align="center">
-  <img src="./Images/camera_reelle.jpg" alt="Caméra Sanilu BF002" width="75%">
-</p>
+![Caméra Sanilu BF002](./Images/camera_reelle.jpg)
+
+*Caméra Sanilu BF002 étudiée dans le cadre du projet.*
 
 ## Sanilu BF002
 
@@ -267,7 +246,7 @@ Nous cherchons notamment à comprendre :
 
 ---
 
-# 🎞️ 5. Analyse des fichiers vidéo
+# 5. Analyse des fichiers vidéo
 
 ## Le problème des fichiers `.media`
 
@@ -283,9 +262,7 @@ Cette extension ne correspond pas à un format vidéo standard directement explo
 
 Nous avons donc commencé par analyser les fichiers bruts.
 
-<p align="center">
-  <img src="./Images/exemple_fichiers_media_bruts.jpg" alt="Exemple de fichiers MEDIA originaux" width="85%">
-</p>
+![Exemple de fichiers MEDIA originaux](./Images/exemple_fichiers_media_bruts.jpg)
 
 ## Analyse des données binaires
 
@@ -342,9 +319,7 @@ Cette commande permet notamment de récupérer :
 - La durée.
 - Les informations relatives au conteneur.
 
-<p align="center">
-  <img src="./Images/image_pc_erreur.jpg" alt="Exemple de difficultés rencontrées pendant l'analyse" width="85%">
-</p>
+![Difficultés rencontrées pendant l'analyse vidéo](./Images/image_pc_erreur.jpg)
 
 ## Les difficultés rencontrées
 
@@ -356,15 +331,15 @@ Les premiers essais ont révélé plusieurs problèmes :
 - Des différences entre la fréquence d'images demandée et celle réellement présente.
 - Des fichiers nécessitant un traitement particulier.
 
+Plus de 500 Go de données ont été étudiés dans le cadre des expérimentations.
+
 Ces difficultés ont conduit au développement d'un outil dédié : **SAILU Converter**.
 
 ---
 
-# 🤖 6. Intelligence artificielle et reconnaissance des oiseaux
+# 6. Intelligence artificielle et reconnaissance des oiseaux
 
-<p align="center">
-  <img src="./Images/qwen_image.jpg" alt="Analyse avec Qwen" width="85%">
-</p>
+![Analyse d'image avec Qwen](./Images/qwen_image.jpg)
 
 C'est l'une des parties les plus intéressantes du projet.
 
@@ -446,7 +421,7 @@ Une vidéo complète n'est pas nécessairement envoyée directement à un modèl
 
 Il faut d'abord préparer les données.
 
-La méthode générale est la suivante :
+La méthode générale est la suivante.
 
 ### Étape 1 — Récupérer la vidéo
 
@@ -544,9 +519,7 @@ Cependant, cela constitue une piste d'évolution et non une fonctionnalité que 
 
 ## 6.5 Comprendre les faux positifs
 
-<p align="center">
-  <img src="./Images/faux_positif.jpg" alt="Exemple de faux positif" width="85%">
-</p>
+![Exemple de faux positif](./Images/faux_positif.jpg)
 
 Une caméra utilisant un détecteur de mouvement peut déclencher un enregistrement sans qu'un oiseau soit réellement présent.
 
@@ -613,9 +586,7 @@ Pour exploiter des images, il faut utiliser une variante compatible avec la visi
 | Prompts | Instructions données à l'IA |
 | Résultats structurés | Exploitation des analyses |
 
-<p align="center">
-  <img src="./Images/qwen_analyse_oiseau.jpg" alt="Analyse visuelle d'un oiseau avec Qwen" width="85%">
-</p>
+![Analyse visuelle d'un oiseau avec Qwen](./Images/qwen_analyse_oiseau.jpg)
 
 ## 6.7 Perspectives pour la reconnaissance des espèces
 
@@ -636,11 +607,9 @@ L'objectif final est de disposer d'une chaîne d'observation intelligente, compr
 
 ---
 
-# 🚀 7. SAILU Converter V4
+# 7. SAILU Converter V4
 
-<p align="center">
-  <img src="./Images/app_converter_sailu_image.jpg" alt="SAILU Converter V4" width="85%">
-</p>
+![Interface de SAILU Converter V4](./Images/app_converter_sailu_image.jpg)
 
 ## Présentation
 
@@ -676,13 +645,9 @@ Dans la section **Carte SD / Dossier source**, cliquez sur le bouton :
 
 Sélectionnez ensuite la racine de votre carte microSD ou le dossier contenant les enregistrements.
 
-<p align="center">
-  <img src="./Images/tuto_app_01.jpg" alt="Interface principale du logiciel" width="85%">
-</p>
+![Interface principale de SAILU Converter V4](./Images/tuto_app_01.jpg)
 
-<p align="center">
-  <img src="./Images/tuto_app_02.jpg" alt="Sélection du dossier source" width="85%">
-</p>
+![Sélection du dossier source dans Windows](./Images/tuto_app_02.jpg)
 
 ### 2. Scanner les fichiers
 
@@ -694,9 +659,7 @@ Le logiciel parcourt les dossiers et sous-dossiers à la recherche des fichiers 
 
 Le compteur **Détectées** indique le nombre de fichiers identifiés.
 
-<p align="center">
-  <img src="./Images/tuto_app_03.jpg" alt="Scan des fichiers MEDIA" width="85%">
-</p>
+![Scan des fichiers MEDIA](./Images/tuto_app_03.png)
 
 ### 3. Lancer les conversions
 
@@ -706,17 +669,11 @@ Cliquez sur :
 
 Le logiciel démarre alors le traitement des fichiers détectés.
 
-<p align="center">
-  <img src="./Images/tuto_app_04.jpg" alt="Lancement de la conversion" width="85%">
-</p>
+![Lancement de la conversion](./Images/tuto_app_04.jpg)
 
 La progression peut être suivie directement depuis l'interface.
 
 Le journal en direct permet de consulter les opérations réalisées.
-
-<p align="center">
-  <img src="./Images/tuto_app_04 (1).png" alt="Progression des conversions" width="85%">
-</p>
 
 ### 4. Consulter le résultat
 
@@ -726,17 +683,13 @@ Le journal en direct permet de consulter les opérations réalisées.
 - Erreurs.
 - Ignorées.
 
-<p align="center">
-  <img src="./Images/tuto_app_05.jpg" alt="Bilan des conversions" width="85%">
-</p>
+![Bilan des conversions](./Images/tuto_app_05.jpg)
 
 ### 5. Récupérer les vidéos
 
 Le dossier `MP4` est créé dans le répertoire source.
 
-<p align="center">
-  <img src="./Images/tuto_app_06.jpg" alt="Dossier MP4 généré" width="85%">
-</p>
+![Dossier MP4 généré](./Images/tuto_app_06.jpg)
 
 Les fichiers convertis sont regroupés dans ce dossier.
 
@@ -748,23 +701,19 @@ Un fichier d'état :
 
 permet également de conserver des informations sur les conversions déjà réalisées.
 
-<p align="center">
-  <img src="./Images/tuto_app_final.jpg" alt="Résultat final de la conversion" width="85%">
-</p>
+![Résultat final de la conversion](./Images/tuto_app_final.jpg)
 
 **Important :** les fichiers originaux `.media` et `.info` sont conservés afin de ne pas perdre les données enregistrées par la caméra.
 
 ---
 
-# 🔬 8. Reverse engineering matériel
+# 8. Reverse engineering matériel
 
 Après l'analyse logicielle, nous avons décidé d'étudier directement le matériel.
 
 L'objectif est de comprendre ce qui se trouve à l'intérieur de la caméra et d'identifier les composants qui permettent son fonctionnement.
 
-<p align="center">
-  <img src="./Images/carte_mere.jpg" alt="Carte électronique de la caméra" width="85%">
-</p>
+![Vue générale de la carte électronique](./Images/carte_mere.jpg)
 
 Cette étape permet de passer d'une simple utilisation du produit à une compréhension de son architecture électronique.
 
@@ -791,21 +740,19 @@ NX-202207-V1.0.7
 
 Nous avons réalisé plusieurs observations et relevés visuels afin de documenter les différents éléments de la carte.
 
-<p align="center">
-  <img src="./Images/diag_carte_mere.jpg" alt="Schéma général de la carte électronique" width="85%">
-</p>
+## Documentation recto-verso du PCB
 
-<p align="center">
-  <img src="./Images/carte_mere_01.jpeg" alt="Carte mère annotée - première face" width="85%">
-</p>
+Afin de documenter correctement le circuit imprimé, les deux faces de la carte sont présentées côte à côte.
 
-<p align="center">
-  <img src="./Images/carte_mere_02.jpeg" alt="Carte mère annotée - seconde face" width="85%">
-</p>
+| Face 1 du PCB | Face 2 du PCB |
+|:---:|:---:|
+| ![Première face de la carte mère](./Images/carte_mere_01.jpeg) | ![Seconde face de la carte mère](./Images/carte_mere_02.jpeg) |
+
+Cette présentation permet de comparer les différentes faces du circuit imprimé et de mieux comprendre l'organisation des composants.
 
 ---
 
-# 🧩 9. Architecture électronique
+# 9. Architecture électronique
 
 L'étude de la carte mère permet d'identifier plusieurs zones fonctionnelles.
 
@@ -852,9 +799,22 @@ L'identification de ce composant est importante pour comprendre :
 
 **Attention :** l'identification du SoC de notre exemplaire reste à confirmer par la lecture de ses références physiques.
 
+## Outillage électronique
+
+Pour documenter et étudier les composants, nous disposons notamment de différents adaptateurs et accessoires de test.
+
+| Matériel | Fonction |
+|---|---|
+| Pince SOIC8 / SOP8 | Interface de test pour mémoire |
+| Support SOP16 | Support de composants |
+| Adaptateur ZIF | Adaptation et maintien de composants |
+| Adaptateur PCB 2×4 broches | Interface de connexion |
+
+Ces équipements font partie de notre environnement d'expérimentation électronique.
+
 ---
 
-# 💾 10. Firmware et système embarqué
+# 10. Firmware et système embarqué
 
 Une caméra connectée ne se limite pas à son circuit électronique.
 
@@ -916,7 +876,7 @@ L'objectif est d'abord de documenter précisément le matériel et de comprendre
 
 ---
 
-# 🛠️ 11. Technologies utilisées
+# 11. Technologies utilisées
 
 Uncaged utilise plusieurs outils issus de domaines différents.
 
@@ -958,7 +918,7 @@ Uncaged utilise plusieurs outils issus de domaines différents.
 
 ---
 
-# 📊 12. Difficultés et enseignements
+# 12. Difficultés et enseignements
 
 Un projet de recherche ne se déroule pas toujours comme prévu.
 
@@ -988,7 +948,7 @@ Ces expérimentations nous ont permis de mieux comprendre plusieurs domaines :
 
 ---
 
-# 🔭 13. Perspectives
+# 13. Perspectives
 
 Uncaged est un projet évolutif.
 
@@ -1034,7 +994,7 @@ Le but est de construire une solution cohérente, documentée et évolutive.
 
 ---
 
-# 👥 14. Équipe
+# 14. Équipe
 
 Uncaged est développé dans le cadre du projet PIAF au lycée Louis de Cormontaigne de Metz.
 
@@ -1052,7 +1012,7 @@ Participation au développement des outils, à l'analyse technique, à l'expéri
 
 ---
 
-# 📜 15. Licence et crédits
+# 15. Documentation, licence et crédits
 
 ## Licence
 
@@ -1066,7 +1026,7 @@ Elle impose également des obligations spécifiques lorsque le logiciel est util
 
 Retrouvez le texte complet :
 
-https://www.gnu.org/licenses/agpl-3.0.html
+[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html)
 
 ## Informations du projet
 
@@ -1079,30 +1039,13 @@ https://www.gnu.org/licenses/agpl-3.0.html
 | Domaine | Intelligence artificielle et ingénierie inversée |
 | Langage principal | Python |
 | Traitement vidéo | FFmpeg |
-| IA | Qwen |
+| Intelligence artificielle | Qwen |
 | Licence | AGPL-3.0-only |
 | Identifiant SPDX | `AGPL-3.0-only` |
 
-## Remerciements
 
-Nous remercions les personnes qui rendent possible le projet PIAF et les initiatives pédagogiques permettant aux élèves de travailler sur des problématiques techniques réelles.
+**UNCAGED — Notre matériel. Notre code. Notre liberté.**
 
-Nous remercions également les communautés open source qui partagent leurs connaissances, leurs outils et leurs recherches.
+*Comprendre la technologie, ne plus la subir.*
 
----
-
-<p align="center">
-  <img src="./Images/logo_bird_lover.jpg" alt="Bird Lover" width="55%">
-</p>
-
-<p align="center">
-  <strong>UNCAGED — Notre matériel. Notre code. Notre liberté.</strong>
-</p>
-
-<p align="center">
-  <i>Comprendre la technologie, ne plus la subir.</i>
-</p>
-
-<p align="center">
-  Made with curiosity, code and a little bit of hacking. 🐦
-</p>
+![Logo officiel Uncaged](./Images/uncaged.jpg)
