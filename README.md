@@ -1,31 +1,49 @@
-# UNCAGED
+# 🔓 UNCAGED
 
 ### Reprendre le contrôle. Comprendre la technologie. Libérer le matériel.
 
-![Logo officiel Uncaged](./Images/uncaged.jpg)
+<p align="center">
+  <img src="./Images/uncaged.jpg" alt="Logo officiel Uncaged" width="420">
+</p>
 
-*Un projet pédagogique développé dans le cadre du projet PIAF.*
+<p align="center">
+  <strong>Un projet pédagogique développé dans le cadre du projet PIAF</strong><br>
+  Lycée Louis de Cormontaigne — Metz
+</p>
 
-[![Licence AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.html)
-![Python](https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg&logoColor=white)
-![AI](https://img.shields.io/badge/AI-Qwen-8B5CF6)
-![Hardware](https://img.shields.io/badge/Hardware-Reverse%20Engineering-orange)
-![Status](https://img.shields.io/badge/Status-Research%20%26%20Development-blueviolet)
+<p align="center">
+  <a href="https://www.gnu.org/licenses/agpl-3.0.html">
+    <img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="Licence AGPL-3.0">
+  </a>
+  <img src="https://img.shields.io/badge/Python-Automation-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg&logoColor=white" alt="FFmpeg">
+  <img src="https://img.shields.io/badge/AI-Qwen-8B5CF6" alt="Intelligence artificielle">
+  <img src="https://img.shields.io/badge/Hardware-Reverse%20Engineering-orange" alt="Reverse Engineering">
+  <img src="https://img.shields.io/badge/Firmware-OpenIPC-00ADD8" alt="OpenIPC">
+</p>
 
-[Le projet](#1-le-projet) · [Intelligence artificielle](#6-intelligence-artificielle-et-reconnaissance-des-oiseaux) · [SAILU Converter](#7-sailu-converter-v4) · [Hardware](#8-reverse-engineering-matériel) · [Firmware](#11-guide-de-lecture-sauvegarde-et-flashage-du-firmware) · [Documentation](#16-documentation-licence-et-crédits)
+<p align="center">
+  <a href="#1-le-projet">Le projet</a> ·
+  <a href="#2-les-objectifs">Objectifs</a> ·
+  <a href="#5-intelligence-artificielle">Intelligence artificielle</a> ·
+  <a href="#6-sailu-converter-v4">SAILU Converter</a> ·
+  <a href="#8-etude-du-materiel">Hardware</a> ·
+  <a href="#16-reprogrammation-de-la-camera--du-firmware-proprietaire-a-openipc">Reprogrammation</a>
+</p>
 
 ---
 
-> **Tout a commencé avec une mangeoire à oiseaux.**
+> **Notre matériel. Notre code. Notre liberté.**
 
-Dans le cadre du [projet PIAF – Projet d'Intelligence Artificielle appliquée à la Faune](https://www.lycee-cormontaigne-metz.fr/2026/06/16/piaf-les-cordees-de-la-reussite-prennent-leur-envol/), le lycée Louis de Cormontaigne de Metz explore les possibilités offertes par l'intelligence artificielle pour observer, identifier et étudier les oiseaux présents dans son environnement.
+Tout a commencé avec une mangeoire à oiseaux.
+
+Dans le cadre du projet PIAF — Projet d'Intelligence Artificielle appliquée à la Faune — le lycée Louis de Cormontaigne de Metz explore les possibilités offertes par l'intelligence artificielle pour observer, identifier et étudier les oiseaux.
 
 Mais derrière une simple caméra connectée se cache un écosystème technologique beaucoup plus complexe.
 
-Des formats vidéo propriétaires, un firmware fermé, une application dépendante de services externes, un fonctionnement matériel partiellement documenté et des données difficilement exploitables.
+Des formats vidéo propriétaires, un firmware fermé, une application dépendante de services externes et des données difficiles à exploiter.
 
-**Pourquoi dépendre entièrement d'un fabricant lorsque nous pouvons essayer de comprendre et de maîtriser notre propre matériel ?**
+Pourquoi dépendre entièrement d'un fabricant lorsque nous pouvons essayer de comprendre et de maîtriser notre propre matériel ?
 
 Plutôt que de remplacer la caméra, nous avons choisi de l'étudier.
 
@@ -33,79 +51,96 @@ Nous avons commencé par analyser ses fichiers, comprendre ses enregistrements v
 
 C'est ainsi qu'est né **Uncaged**.
 
-> Notre objectif : transformer un objet connecté fermé en un dispositif documenté, exploitable et, autant que possible, indépendant des services de son fabricant.
-
-**Notre matériel. Notre code. Notre liberté.**
-
-Comprendre pour mieux maîtriser. Expérimenter pour mieux apprendre.
-
 ---
 
 # Sommaire
 
 1. [Le projet](#1-le-projet)
-2. [Une démarche pédagogique](#2-une-démarche-pédagogique)
-3. [Architecture générale](#3-architecture-générale)
-4. [Le matériel étudié](#4-le-matériel-étudié)
-5. [Analyse des fichiers vidéo](#5-analyse-des-fichiers-vidéo)
-6. [Intelligence artificielle et reconnaissance des oiseaux](#6-intelligence-artificielle-et-reconnaissance-des-oiseaux)
-7. [SAILU Converter V4](#7-sailu-converter-v4)
-8. [Reverse engineering matériel](#8-reverse-engineering-matériel)
-9. [Architecture électronique](#9-architecture-électronique)
-10. [Firmware et système embarqué](#10-firmware-et-système-embarqué)
-11. [Guide de lecture, sauvegarde et flashage du firmware](#11-guide-de-lecture-sauvegarde-et-flashage-du-firmware)
-12. [Technologies utilisées](#12-technologies-utilisées)
-13. [Difficultés et enseignements](#13-difficultés-et-enseignements)
-14. [Perspectives](#14-perspectives)
-15. [Équipe](#15-équipe)
-16. [Documentation, licence et crédits](#16-documentation-licence-et-crédits)
+2. [Les objectifs](#2-les-objectifs)
+3. [Une démarche pédagogique](#3-une-demarche-pedagogique)
+4. [Architecture générale](#4-architecture-generale)
+5. [Intelligence artificielle](#5-intelligence-artificielle)
+6. [SAILU Converter V4](#6-sailu-converter-v4)
+7. [Analyse des fichiers vidéo](#7-analyse-des-fichiers-video)
+8. [Étude du matériel](#8-etude-du-materiel)
+9. [Architecture électronique](#9-architecture-electronique)
+10. [Analyse du système embarqué](#10-analyse-du-systeme-embarque)
+11. [Technologies utilisées](#11-technologies-utilisees)
+12. [Difficultés et enseignements](#12-difficultes-et-enseignements)
+13. [Perspectives](#13-perspectives)
+14. [Équipe](#14-equipe)
+15. [Documentation et licence](#15-documentation-et-licence)
+16. [Reprogrammation de la caméra : du firmware propriétaire à OpenIPC](#16-reprogrammation-de-la-camera--du-firmware-proprietaire-a-openipc)
 
 ---
 
 # 1. Le projet
 
-**Uncaged** est un projet d'ingénierie inversée appliqué aux objets connectés, à l'intelligence artificielle et à l'observation de la biodiversité.
+Uncaged est un projet d'ingénierie inversée appliqué aux objets connectés, à l'intelligence artificielle et à l'observation de la biodiversité.
 
 Il est développé dans le cadre du projet PIAF au lycée Louis de Cormontaigne de Metz.
 
-Le projet associe plusieurs domaines techniques :
+Le projet consiste à étudier une caméra connectée destinée à l'observation des oiseaux afin de comprendre son fonctionnement et de développer des solutions indépendantes de son environnement logiciel d'origine.
+
+Nous travaillons sur plusieurs domaines :
 
 | Domaine | Objectif |
 |---|---|
-| Reverse engineering | Comprendre le fonctionnement d'un matériel propriétaire |
-| Informatique embarquée | Étudier le système électronique et son firmware |
+| Reverse engineering | Comprendre un matériel propriétaire |
+| Informatique embarquée | Étudier le système et le firmware |
 | Traitement vidéo | Récupérer et convertir les enregistrements |
 | Intelligence artificielle | Analyser les images et reconnaître les oiseaux |
-| Automatisation | Développer des outils pour traiter de grandes quantités de données |
-| Cybersécurité | Étudier les communications et les mécanismes logiciels |
-| Documentation | Rendre les découvertes accessibles et reproductibles |
+| Automatisation | Développer des outils de traitement |
+| Électronique | Étudier les composants de la caméra |
+| Documentation | Partager les découvertes et les résultats |
 
 L'idée n'est pas simplement de faire fonctionner une caméra différemment.
 
 Nous souhaitons comprendre toute la chaîne technologique : de la capture d'une image par le capteur jusqu'à son exploitation par un modèle d'intelligence artificielle.
 
-## Nos objectifs
+---
 
-1. Comprendre le fonctionnement de la caméra Sanilu BF002.
-2. Récupérer et exploiter les enregistrements stockés sur sa carte microSD.
-3. Identifier le format vidéo utilisé et développer un convertisseur indépendant.
-4. Mettre en place une chaîne de traitement vidéo automatisée.
-5. Expérimenter la reconnaissance visuelle des oiseaux avec une IA locale.
-6. Étudier les faux positifs et améliorer la pertinence des analyses.
-7. Explorer la carte électronique et identifier ses principaux composants.
-8. Étudier les possibilités de sauvegarde et d'analyse du firmware.
-9. Explorer les possibilités offertes par des firmwares alternatifs.
-10. Documenter les résultats et partager les connaissances acquises.
+# 2. Les objectifs
+
+Notre objectif principal est de reprendre progressivement le contrôle d'un objet connecté propriétaire.
+
+### Objectifs logiciels
+
+- Récupérer les enregistrements de la caméra.
+- Comprendre le format des fichiers `.media`.
+- Développer un convertisseur indépendant.
+- Automatiser le traitement des vidéos.
+- Exploiter les enregistrements sans dépendre systématiquement de l'application d'origine.
+
+### Objectifs liés à l'intelligence artificielle
+
+- Analyser les images avec une IA locale.
+- Détecter la présence d'oiseaux.
+- Étudier les possibilités d'identification des espèces.
+- Réduire les faux positifs.
+- Constituer une base de données d'observations.
+
+### Objectifs matériels
+
+- Identifier les composants électroniques.
+- Étudier le SoC et la mémoire Flash.
+- Comprendre l'architecture de la carte.
+- Sauvegarder le firmware d'origine.
+- Étudier les possibilités d'utiliser un firmware alternatif comme OpenIPC.
+
+### Objectif final
+
+Construire un environnement aussi indépendant que possible du fabricant, documenté et évolutif.
 
 ---
 
-# 2. Une démarche pédagogique
+# 3. Une démarche pédagogique
 
-## Learning by Hacking — Apprendre en bidouillant
+## Learning by Hacking — Apprendre en expérimentant
 
 Uncaged est avant tout une expérimentation pédagogique.
 
-Le projet place un élève de première Bac Pro CIEL dans une situation réelle de recherche et de développement.
+Le projet place les participants dans une situation réelle de recherche et de développement.
 
 Contrairement à un exercice classique, les problèmes rencontrés ne disposent pas nécessairement d'une solution connue.
 
@@ -113,28 +148,28 @@ Il faut observer, chercher, expérimenter, se tromper, comprendre les erreurs et
 
 Cette démarche permet de travailler sur des compétences concrètes :
 
-- Administration et compréhension des systèmes informatiques.
 - Programmation et automatisation en Python.
 - Analyse de fichiers binaires.
 - Utilisation d'outils de traitement multimédia.
 - Intelligence artificielle et vision par ordinateur.
 - Électronique et composants embarqués.
-- Recherche documentaire et rédaction technique.
+- Analyse de systèmes Linux.
+- Documentation technique.
 - Diagnostic et résolution de problèmes.
 
-**L'objectif n'est pas uniquement d'obtenir un résultat : c'est de comprendre comment et pourquoi il fonctionne.**
+L'objectif n'est pas uniquement d'obtenir un résultat : c'est de comprendre comment et pourquoi il fonctionne.
 
 ---
 
-# 3. Architecture générale
+# 4. Architecture générale
 
 Pour comprendre Uncaged, il faut d'abord comprendre le parcours d'une vidéo.
 
 La caméra capture son environnement et enregistre des séquences sur une carte microSD.
 
-Ces enregistrements doivent ensuite être récupérés, convertis et préparés avant de pouvoir être analysés par l'intelligence artificielle.
+Ces enregistrements sont ensuite récupérés, convertis et préparés avant de pouvoir être analysés par l'intelligence artificielle.
 
-## Architecture générale
+## Architecture du projet
 
 ```text
               ENVIRONNEMENT NATUREL
@@ -157,8 +192,7 @@ Ces enregistrements doivent ensuite être récupérés, convertis et préparés 
                     Fichiers MP4
                          |
                          v
-                   PRÉPARATION
-                  Extraction frames
+                 EXTRACTION IMAGES
                          |
                          v
                     IA LOCALE
@@ -178,41 +212,328 @@ Ces enregistrements doivent ensuite être récupérés, convertis et préparés 
              +-----------+-----------+
                          |
                          v
-                   RÉSULTATS
-              Observation / Étude
+                    RÉSULTATS
+               Observation / Étude
 ```
 
-Cette architecture représente le fonctionnement général visé par le projet. Certaines étapes peuvent évoluer selon les outils et modèles utilisés.
-
-## Les grandes étapes
-
-| Étape | Description | Technologie |
-|---|---|---|
-| Capture | Enregistrement de l'environnement | Sanilu BF002 |
-| Stockage | Conservation des séquences | microSD |
-| Récupération | Lecture des fichiers propriétaires | Python |
-| Conversion | Extraction du flux vidéo | FFmpeg |
-| Préparation | Extraction d'images exploitables | FFmpeg / Python |
-| Analyse | Interprétation des images | Qwen multimodal |
-| Exploitation | Étude des résultats | Python |
+Cette architecture représente le fonctionnement général visé par le projet. Certaines étapes restent expérimentales.
 
 ---
 
-# 4. Le matériel étudié
+# 5. Intelligence artificielle
 
-![Caméra Sanilu BF002](./Images/camera_reelle.jpg)
+<p align="center">
+  <img src="./Images/qwen_image.jpg" alt="Expérimentation avec Qwen" width="85%">
+</p>
 
-*Caméra Sanilu BF002 étudiée dans le cadre du projet.*
+L'intelligence artificielle constitue une partie importante du projet.
 
-## Sanilu BF002
+Après avoir récupéré les vidéos, nous pouvons commencer à exploiter leur contenu.
 
-Le matériel principal de notre étude est une caméra d'observation des oiseaux **Sanilu BF002**, commercialisée avec l'application mobile Bird Lover.
+L'objectif est de permettre à une IA d'analyser les images capturées par la caméra afin de déterminer si un oiseau est présent et, lorsque les informations visuelles le permettent, d'aider à son identification.
+
+## 5.1 Pourquoi utiliser une IA locale ?
+
+L'utilisation d'une intelligence artificielle locale présente plusieurs avantages :
+
+- Les images peuvent être analysées directement sur notre machine.
+- Il n'est pas nécessaire d'envoyer systématiquement les vidéos vers un service cloud.
+- Les données restent sous notre contrôle.
+- Nous pouvons expérimenter différents modèles.
+- Le traitement peut être automatisé.
+
+## 5.2 Qwen
+
+Qwen est une famille de modèles d'intelligence artificielle développée par Alibaba Cloud.
+
+Certains modèles sont multimodaux et peuvent travailler avec du texte et des images.
+
+C'est cette capacité qui nous intéresse.
+
+Un modèle compatible avec la vision peut recevoir une photographie et produire une description de son contenu.
+
+## 5.3 Exemple d'analyse
+
+Question envoyée au modèle :
+
+```text
+Analyse cette photographie.
+
+1. Un oiseau est-il visible ?
+2. Décris les caractéristiques visibles.
+3. Décris sa position dans l'image.
+4. Indique les éléments permettant éventuellement
+   de proposer une identification.
+5. Si l'image ne permet pas une identification fiable,
+   indique que l'espèce est incertaine.
+
+Ne donne pas de réponse inventée.
+```
+
+Exemple de structure de résultat :
+
+```json
+{
+  "bird_present": true,
+  "description": "Petit oiseau visible sur une mangeoire",
+  "position": "centre",
+  "species": "indeterminee",
+  "analysis_status": "to_review"
+}
+```
+
+Cette structure est illustrative et peut être adaptée au logiciel.
+
+## 5.4 Extraction des images
+
+Une vidéo est composée d'une succession d'images appelées frames.
+
+Nous pouvons donc sélectionner certaines images pour les transmettre au modèle.
+
+Exemple :
+
+```bash
+ffmpeg -i video.mp4 -vf fps=1 images/frame_%04d.jpg
+```
+
+Cette commande extrait une image par seconde.
+
+La fréquence d'extraction peut être adaptée selon la durée des vidéos et les besoins de l'analyse.
+
+## 5.5 Qwen et YOLO
+
+Il est important de distinguer deux approches.
+
+| Fonction | Qwen multimodal | YOLO |
+|---|---|---|
+| Décrire une image | Oui | Non |
+| Répondre à une question | Oui | Non |
+| Détecter des objets | Selon le modèle | Oui |
+| Localiser des objets | Selon le modèle | Oui |
+| Identifier une espèce | Selon les capacités du modèle | Avec un modèle adapté |
+
+Ces deux technologies peuvent être complémentaires.
+
+Un détecteur spécialisé pourrait repérer les oiseaux, puis un modèle multimodal pourrait analyser les images sélectionnées.
+
+Cette approche constitue une piste d'évolution.
+
+## 5.6 Les faux positifs
+
+<p align="center">
+  <img src="./Images/faux_positif.jpg" alt="Exemple de faux positif" width="85%">
+</p>
+
+Une caméra utilisant un détecteur de mouvement peut déclencher un enregistrement sans qu'un oiseau soit réellement présent.
+
+Plusieurs éléments peuvent provoquer ce phénomène :
+
+- Le mouvement des feuilles.
+- Les variations de luminosité.
+- Les changements d'ombres.
+- Les mouvements d'autres éléments de l'environnement.
+- Les variations météorologiques.
+
+C'est ce que l'on appelle un faux positif.
+
+Notre objectif est d'étudier ces situations et de limiter les analyses inutiles.
+
+L'intelligence artificielle peut apporter une seconde étape de vérification, mais elle peut également se tromper.
+
+Elle doit donc être considérée comme un outil d'aide à l'analyse.
+
+<p align="center">
+  <img src="./Images/qwen_analyse_oiseau.jpg" alt="Analyse visuelle d'un oiseau avec Qwen" width="85%">
+</p>
+
+---
+
+# 6. SAILU Converter V4
+
+<p align="center">
+  <img src="./Images/app_converter_sailu_image.jpg" alt="Interface de SAILU Converter V4" width="85%">
+</p>
+
+## 6.1 Présentation
+
+SAILU Converter V4 est un logiciel développé dans le cadre du projet Uncaged.
+
+Il permet de parcourir une carte microSD ou un dossier local afin de retrouver les enregistrements propriétaires `.media` et de les convertir automatiquement en fichiers MP4.
+
+L'objectif est de simplifier le traitement de grandes quantités de vidéos sans devoir convertir manuellement chaque fichier.
+
+## 6.2 Fonctionnalités
+
+- Sélection d'un dossier source.
+- Recherche récursive des fichiers `.media`.
+- Détection des enregistrements présents dans les sous-dossiers.
+- Conversion automatisée par lots.
+- Suivi de la progression.
+- Journalisation des opérations.
+- Comptabilisation des réussites et des erreurs.
+- Conservation des fichiers originaux.
+- Suivi des conversions déjà réalisées.
+
+## 6.3 Tutoriel d'utilisation
+
+### Étape 1 — Sélectionner le dossier source
+
+Lancez SAILU Converter V4.
+
+Dans la section Carte SD / Dossier source, cliquez sur :
+
+`CHOISIR LA RACINE`
+
+Sélectionnez ensuite la racine de votre carte microSD ou le dossier contenant les enregistrements.
+
+<p align="center">
+  <img src="./Images/tuto_app_01.jpg" alt="Interface principale" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/tuto_app_02.jpg" alt="Sélection du dossier source" width="85%">
+</p>
+
+### Étape 2 — Scanner les fichiers
+
+Cliquez sur :
+
+`SCANNER TOUT LE DOSSIER`
+
+Le logiciel parcourt les dossiers et sous-dossiers à la recherche des fichiers `.media`.
+
+<p align="center">
+  <img src="./Images/tuto_app_03.png" alt="Scan des fichiers MEDIA" width="85%">
+</p>
+
+### Étape 3 — Lancer les conversions
+
+Cliquez sur :
+
+`CONVERTIR TOUT`
+
+Le logiciel démarre le traitement des fichiers détectés.
+
+<p align="center">
+  <img src="./Images/tuto_app_04.jpg" alt="Lancement de la conversion" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/tuto_app_04.png" alt="Progression des conversions" width="85%">
+</p>
+
+### Étape 4 — Consulter le résultat
+
+À la fin du traitement, une fenêtre récapitulative indique le bilan des opérations :
+
+- Réussies.
+- Erreurs.
+- Ignorées.
+
+<p align="center">
+  <img src="./Images/tuto_app_05.jpg" alt="Bilan des conversions" width="85%">
+</p>
+
+### Étape 5 — Récupérer les vidéos
+
+Le dossier `MP4` est créé dans le répertoire source.
+
+<p align="center">
+  <img src="./Images/tuto_app_06.jpg" alt="Dossier MP4 généré" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/tuto_app_final.jpg" alt="Résultat final de la conversion" width="85%">
+</p>
+
+Les fichiers originaux `.media` et `.info` sont conservés afin de ne pas perdre les données enregistrées par la caméra.
+
+Un fichier d'état :
+
+`.sailu_state.json`
+
+permet également de conserver des informations sur les conversions déjà réalisées.
+
+---
+
+# 7. Analyse des fichiers vidéo
+
+## 7.1 Le problème des fichiers .media
+
+L'une des premières difficultés rencontrées concerne le format des vidéos enregistrées par la caméra.
+
+Au lieu de produire directement des fichiers MP4 classiques, la caméra stocke ses enregistrements dans des fichiers portant l'extension :
+
+`.media`
+
+Cette extension ne correspond pas à un format vidéo standard directement exploitable par la plupart des lecteurs multimédias.
+
+<p align="center">
+  <img src="./Images/exemple_fichiers_media_bruts.jpg" alt="Exemple de fichiers MEDIA originaux" width="85%">
+</p>
+
+## 7.2 Analyse des données
+
+La première étape consiste à examiner le contenu des fichiers, notamment leur en-tête binaire.
+
+Pour cela, plusieurs outils peuvent être utilisés :
+
+- Éditeurs hexadécimaux.
+- Format-Hex sous Windows.
+- FFprobe.
+- FFmpeg.
+- Scripts Python.
+
+Cette analyse a permis d'identifier un flux vidéo utilisant le codec H.265 / HEVC.
+
+## 7.3 H.265 / HEVC
+
+HEVC signifie High Efficiency Video Coding.
+
+Il s'agit d'un codec de compression vidéo permettant de conserver une bonne qualité d'image tout en réduisant la taille des fichiers.
+
+Dans notre cas, l'identification du flux HEVC a permis d'envisager une récupération des vidéos sans utiliser l'application mobile du fabricant.
+
+## 7.4 De .media vers .mp4
+
+Le traitement consiste à :
+
+1. Lire le fichier original.
+2. Identifier et gérer son en-tête éventuel.
+3. Récupérer le flux vidéo HEVC.
+4. Interpréter les données avec FFmpeg.
+5. Générer un fichier MP4 exploitable.
+
+Exemple d'analyse :
+
+```bash
+ffprobe -v error \
+  -show_streams \
+  -show_format \
+  fichier.mp4
+```
+
+<p align="center">
+  <img src="./Images/image_pc_erreur.jpg" alt="Exemple de difficulté rencontrée pendant l'analyse vidéo" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/video-inaccessible.jpg" alt="Exemple de vidéo inaccessible" width="85%">
+</p>
+
+---
+
+# 8. Étude du matériel
+
+## 8.1 Sanilu BF002
+
+Le matériel principal de notre étude est une caméra d'observation des oiseaux Sanilu BF002, commercialisée avec l'application mobile Bird Lover.
 
 Cette caméra permet d'observer son environnement et d'enregistrer des séquences vidéo lors de certaines détections.
 
 Elle constitue le point de départ de notre travail d'ingénierie inversée.
 
-## Caractéristiques techniques
+## 8.2 Caractéristiques annoncées
 
 | Caractéristique | Valeur |
 |---|---|
@@ -222,8 +543,6 @@ Elle constitue le point de départ de notre travail d'ingénierie inversée.
 | Champ de vision annoncé | 130° |
 | Vision nocturne | 6 LED infrarouges |
 | Détection de mouvement | PIR |
-| Détection de luminosité | Oui |
-| Audio | Microphone et haut-parleur |
 | Connectivité | Wi-Fi 2,4 GHz |
 | Stockage | Carte microSD |
 | Batterie annoncée | Lithium-ion 5 200 mAh |
@@ -231,9 +550,9 @@ Elle constitue le point de départ de notre travail d'ingénierie inversée.
 | Connectique | USB-C |
 | Recharge solaire | Compatible |
 
-*Ces caractéristiques proviennent des informations disponibles sur le matériel et doivent être distinguées des mesures réalisées directement sur notre exemplaire.*
+Ces caractéristiques proviennent des informations disponibles sur le produit et ne constituent pas toutes des mesures réalisées directement sur notre exemplaire.
 
-## Pourquoi étudier cette caméra ?
+## 8.3 Pourquoi étudier cette caméra ?
 
 Notre objectif est de dépasser les limites imposées par l'écosystème logiciel d'origine.
 
@@ -246,509 +565,21 @@ Nous cherchons notamment à comprendre :
 - Quels composants électroniques sont présents.
 - Comment le système embarqué est organisé.
 
----
-
-# 5. Analyse des fichiers vidéo
-
-## Le problème des fichiers `.media`
-
-L'une des premières difficultés rencontrées concerne le format des vidéos enregistrées par la caméra.
-
-Au lieu de produire directement des fichiers MP4 classiques, la caméra stocke ses enregistrements dans des fichiers portant l'extension :
-
-```text
-.media
-```
-
-Cette extension ne correspond pas à un format vidéo standard directement exploitable par la plupart des lecteurs multimédias.
-
-Nous avons donc commencé par analyser les fichiers bruts.
-
-![Exemple de fichiers MEDIA originaux](./Images/exemple_fichiers_media_bruts.jpg)
-
-## Analyse des données binaires
-
-La première étape consiste à examiner le contenu des fichiers, notamment leur en-tête binaire.
-
-Pour cela, plusieurs outils peuvent être utilisés :
-
-- Éditeurs hexadécimaux.
-- Format-Hex sous Windows.
-- FFprobe.
-- FFmpeg.
-- Scripts Python.
-
-L'objectif est de comprendre comment les données sont organisées et de déterminer si elles contiennent directement un flux vidéo exploitable.
-
-Cette analyse a permis d'identifier un flux vidéo utilisant le codec **H.265 / HEVC**.
-
-## Comprendre le codec H.265 / HEVC
-
-HEVC signifie High Efficiency Video Coding.
-
-Il s'agit d'un codec de compression vidéo permettant de conserver une bonne qualité d'image tout en réduisant la taille des fichiers.
-
-Il est notamment utilisé pour les vidéos haute définition.
-
-Dans notre cas, l'identification du flux HEVC a permis d'envisager une récupération des vidéos sans utiliser l'application mobile du fabricant.
-
-## De `.media` vers `.mp4`
-
-Le principe du traitement consiste à :
-
-1. Lire le fichier original.
-2. Identifier et gérer son en-tête éventuel.
-3. Récupérer le flux vidéo HEVC.
-4. Interpréter correctement les données avec FFmpeg.
-5. Générer un fichier MP4 exploitable.
-
-FFmpeg permet de manipuler des flux vidéo, d'extraire des images, de convertir des conteneurs et d'analyser les caractéristiques multimédias.
-
-Exemple de commande d'analyse :
-
-```bash
-ffprobe -v error \
-  -show_streams \
-  -show_format \
-  fichier.mp4
-```
-
-Cette commande permet notamment de récupérer :
-
-- Le codec vidéo.
-- La résolution.
-- La fréquence d'images.
-- La durée.
-- Les informations relatives au conteneur.
-
-![Difficultés rencontrées pendant l'analyse vidéo](./Images/image_pc_erreur.jpg)
-
-## Les difficultés rencontrées
-
-Les premiers essais ont révélé plusieurs problèmes :
-
-- Des fichiers impossibles à lire directement.
-- Des en-têtes non standards.
-- Des erreurs de décodage.
-- Des différences entre la fréquence d'images demandée et celle réellement présente.
-- Des fichiers nécessitant un traitement particulier.
-
-Plus de 500 Go de données ont été étudiés dans le cadre des expérimentations.
-
-Ces difficultés ont conduit au développement d'un outil dédié : **SAILU Converter**.
-
----
-
-# 6. Intelligence artificielle et reconnaissance des oiseaux
-
-![Analyse d'image avec Qwen](./Images/qwen_image.jpg)
-
-Après avoir récupéré les vidéos, nous pouvons commencer à exploiter leur contenu.
-
-L'objectif est de permettre à une intelligence artificielle d'analyser les images capturées par la caméra afin de déterminer si un oiseau est présent et, lorsque les informations visuelles le permettent, d'aider à son identification.
-
-## 6.1 Pourquoi utiliser une IA locale ?
-
-L'utilisation d'une intelligence artificielle locale présente plusieurs avantages :
-
-- Les images peuvent être analysées directement sur notre machine.
-- Il n'est pas nécessaire d'envoyer systématiquement les vidéos vers un service cloud.
-- Les données restent sous notre contrôle.
-- Nous pouvons expérimenter différents modèles.
-- Le traitement peut être automatisé.
-- Nous pouvons adapter les instructions données au modèle.
-
-Le projet expérimente notamment les modèles de la famille **Qwen**.
-
-## 6.2 Qu'est-ce que Qwen ?
-
-[Qwen](https://github.com/QwenLM) est une famille de modèles d'intelligence artificielle développée par Alibaba Cloud.
-
-Certains modèles sont spécialisés dans le traitement du texte, tandis que d'autres sont multimodaux.
-
-Un modèle multimodal peut travailler avec plusieurs types de données, notamment du texte et des images.
-
-C'est cette capacité qui nous intéresse.
-
-Un modèle Qwen compatible avec les images peut recevoir une photographie et produire une description de son contenu.
-
-### Exemple d'analyse
-
-**Image envoyée au modèle :**
-
-Une photographie d'une mangeoire contenant un petit oiseau.
-
-**Question envoyée au modèle :**
-
-```text
-Analyse cette photographie.
-
-1. Un oiseau est-il visible ?
-2. Décris les caractéristiques visibles.
-3. Décris sa position dans l'image.
-4. Indique les éléments qui permettent éventuellement
-   de proposer une identification.
-5. Si l'image ne permet pas une identification fiable,
-   indique que l'espèce est incertaine.
-
-Ne donne pas de réponse inventée.
-```
-
-**Exemple de résultat illustratif :**
-
-```text
-Présence d'un oiseau : Oui
-
-Description :
-Un petit oiseau est visible sur la mangeoire.
-
-Position :
-Partie centrale de l'image.
-
-Identification :
-L'image présente des caractéristiques compatibles
-avec plusieurs espèces communes.
-
-Confiance :
-Identification de l'espèce insuffisamment certaine.
-```
-
-*Cet exemple illustre le type de réponse recherché. Il ne constitue pas un résultat de mesure réellement obtenu.*
-
-## 6.3 Comment fonctionne la chaîne d'analyse ?
-
-Une vidéo complète n'est pas nécessairement envoyée directement à un modèle de vision.
-
-Il faut d'abord préparer les données.
-
-La méthode générale est la suivante.
-
-### Étape 1 — Récupérer la vidéo
-
-La caméra produit des fichiers `.media`.
-
-Ils sont convertis en MP4 avec notre outil SAILU Converter.
-
-### Étape 2 — Extraire les images
-
-Une vidéo est composée d'une succession d'images appelées *frames*.
-
-Nous pouvons donc sélectionner certaines images pour les transmettre au modèle.
-
-Par exemple :
-
-```text
-video.mp4
-    |
-    +-- frame_001.jpg
-    +-- frame_002.jpg
-    +-- frame_003.jpg
-    +-- frame_004.jpg
-    +-- frame_005.jpg
-```
-
-FFmpeg permet d'effectuer cette opération.
-
-Exemple d'extraction d'images :
-
-```bash
-ffmpeg -i video.mp4 -vf fps=1 images/frame_%04d.jpg
-```
-
-Cette commande extrait une image par seconde.
-
-La fréquence d'extraction peut être adaptée selon la durée des vidéos et les besoins de l'analyse.
-
-### Étape 3 — Envoyer les images à Qwen
-
-Les images extraites peuvent ensuite être transmises à un modèle Qwen compatible avec la vision.
-
-Le modèle analyse les éléments visuels et répond aux instructions fournies.
-
-Il peut notamment :
-
-- Décrire les éléments présents.
-- Indiquer si un oiseau est visible.
-- Décrire sa position.
-- Relever certaines caractéristiques visuelles.
-- Proposer une identification lorsque les informations sont suffisantes.
-- Signaler les cas ambigus.
-
-### Étape 4 — Exploiter les réponses
-
-Les résultats peuvent être récupérés et organisés pour faciliter leur exploitation.
-
-Exemple de structure JSON :
-
-```json
-{
-  "image": "frame_0001.jpg",
-  "bird_present": true,
-  "description": "Petit oiseau visible sur une mangeoire",
-  "position": "centre",
-  "species": "indeterminee",
-  "analysis_status": "to_review"
-}
-```
-
-*Structure illustrative proposée pour standardiser les résultats. Elle ne décrit pas nécessairement le format actuellement utilisé par le programme.*
-
-## 6.4 Qwen et YOLO : quelle différence ?
-
-Il est important de distinguer deux approches de vision par ordinateur.
-
-| Fonction | Qwen multimodal | YOLO |
-|---|---|---|
-| Comprendre une image | Oui | Pas son objectif principal |
-| Décrire une scène | Oui | Non |
-| Répondre à une question | Oui | Non |
-| Reconnaître des objets | Selon le modèle et la tâche | Oui |
-| Localiser les objets | Selon les capacités du modèle | Oui |
-| Produire des bounding boxes | Selon le modèle utilisé | Oui |
-| Identifier une espèce | Possible si le modèle le permet | Nécessite un modèle entraîné pour cela |
-
-**Qwen est particulièrement intéressant pour interpréter et expliquer une image.**
-
-**YOLO est particulièrement intéressant pour localiser rapidement des objets dans une image.**
-
-Ces deux approches peuvent être complémentaires.
-
-Une architecture évoluée pourrait utiliser un détecteur spécialisé pour repérer les oiseaux, puis un modèle multimodal pour analyser les images sélectionnées.
-
-Cependant, cela constitue une piste d'évolution et non une fonctionnalité que nous déclarons déjà opérationnelle.
-
-## 6.5 Comprendre les faux positifs
-
-![Exemple de faux positif](./Images/faux_positif.jpg)
-
-Une caméra utilisant un détecteur de mouvement peut déclencher un enregistrement sans qu'un oiseau soit réellement présent.
-
-Plusieurs éléments peuvent provoquer ce phénomène :
-
-- Le mouvement des feuilles.
-- Les variations de luminosité.
-- Les changements d'ombres.
-- Les mouvements d'autres éléments de l'environnement.
-- Les variations météorologiques.
-
-C'est ce que l'on appelle un **faux positif**.
-
-Notre objectif est d'étudier ces situations et de limiter les analyses inutiles.
-
-L'intelligence artificielle peut apporter une seconde étape de vérification :
-
-```text
-       DÉCLENCHEMENT CAMÉRA
-                |
-                v
-         ENREGISTREMENT
-                |
-                v
-          CONVERSION MP4
-                |
-                v
-          EXTRACTION IMAGE
-                |
-                v
-          ANALYSE PAR IA
-                |
-          +-----+-----+
-          |           |
-          v           v
-     Oiseau visible   Pas d'oiseau
-          |           |
-          v           v
-    Observation    Faux positif
-```
-
-Il faut toutefois garder à l'esprit qu'un modèle peut également se tromper.
-
-Une image floue, un oiseau partiellement caché ou une mauvaise luminosité peuvent rendre l'identification difficile.
-
-L'IA doit donc être considérée comme un outil d'aide à l'analyse et non comme une vérité absolue.
-
-## 6.6 Modèles et environnement logiciel
-
-Le projet utilise une IA de la famille Qwen, avec un modèle annoncé comme Qwen 27B dans nos expérimentations.
-
-La référence exacte et la variante multimodale doivent être précisées à partir du modèle réellement installé.
-
-C'est un point important : un modèle Qwen uniquement textuel ne peut pas analyser directement une photographie.
-
-Pour exploiter des images, il faut utiliser une variante compatible avec la vision.
-
-| Composant | Rôle |
-|---|---|
-| Qwen multimodal | Analyse et interprétation des images |
-| Python | Automatisation du traitement |
-| FFmpeg | Préparation et extraction des images |
-| Images JPG | Entrées visuelles du modèle |
-| Prompts | Instructions données à l'IA |
-| Résultats structurés | Exploitation des analyses |
-
-![Analyse visuelle d'un oiseau avec Qwen](./Images/qwen_analyse_oiseau.jpg)
-
-## 6.7 Perspectives pour la reconnaissance des espèces
-
-À terme, nous souhaitons aller plus loin que la simple détection d'un oiseau.
-
-Plusieurs améliorations peuvent être étudiées :
-
-- Reconnaissance des espèces présentes dans la région Grand Est.
-- Constitution d'une base de données d'observations.
-- Analyse des heures de passage.
-- Comparaison des observations sur plusieurs jours.
-- Filtrage des séquences inutiles.
-- Association des observations à des métadonnées.
-- Évaluation des erreurs d'identification.
-- Utilisation éventuelle d'un détecteur spécialisé entraîné sur des oiseaux.
-
-L'objectif final est de disposer d'une chaîne d'observation intelligente, compréhensible et maîtrisée.
-
----
-
-# 7. SAILU Converter V4
-
-![Interface de SAILU Converter V4](./Images/app_converter_sailu_image.jpg)
-
-## Présentation
-
-**SAILU Converter V4** est un logiciel développé dans le cadre du projet Uncaged.
-
-Il permet de parcourir une carte microSD ou un dossier local afin de retrouver les enregistrements propriétaires `.media` et de les convertir automatiquement en fichiers MP4.
-
-L'objectif est de simplifier le traitement de grandes quantités de vidéos sans devoir convertir manuellement chaque fichier.
-
-Le logiciel est conçu pour travailler sur une arborescence complète.
-
-## Fonctionnalités
-
-- Sélection d'un dossier source.
-- Recherche récursive des fichiers `.media`.
-- Détection des enregistrements présents dans les sous-dossiers.
-- Conversion automatisée par lots.
-- Suivi de la progression.
-- Journalisation des opérations.
-- Comptabilisation des réussites et des erreurs.
-- Conservation des fichiers originaux.
-- Suivi des conversions déjà réalisées.
-
-## Tutoriel d'utilisation
-
-### 1. Sélectionner le dossier source
-
-Lancez SAILU Converter V4.
-
-Dans la section **Carte SD / Dossier source**, cliquez sur le bouton :
-
-`CHOISIR LA RACINE`
-
-Sélectionnez ensuite la racine de votre carte microSD ou le dossier contenant les enregistrements.
-
-![Interface principale de SAILU Converter V4](./Images/tuto_app_01.jpg)
-
-![Sélection du dossier source dans Windows](./Images/tuto_app_02.jpg)
-
-### 2. Scanner les fichiers
-
-Une fois le dossier sélectionné, cliquez sur :
-
-`SCANNER TOUT LE DOSSIER`
-
-Le logiciel parcourt les dossiers et sous-dossiers à la recherche des fichiers `.media`.
-
-Le compteur **Détectées** indique le nombre de fichiers identifiés.
-
-![Scan des fichiers MEDIA](./Images/tuto_app_03.png)
-
-### 3. Lancer les conversions
-
-Cliquez sur :
-
-`CONVERTIR TOUT`
-
-Le logiciel démarre alors le traitement des fichiers détectés.
-
-![Lancement de la conversion](./Images/tuto_app_04.jpg)
-
-La progression peut être suivie directement depuis l'interface.
-
-Le journal en direct permet de consulter les opérations réalisées.
-
-### 4. Consulter le résultat
-
-À la fin du traitement, une fenêtre récapitulative indique le bilan des opérations :
-
-- Réussies.
-- Erreurs.
-- Ignorées.
-
-![Bilan des conversions](./Images/tuto_app_05.jpg)
-
-### 5. Récupérer les vidéos
-
-Le dossier `MP4` est créé dans le répertoire source.
-
-![Dossier MP4 généré](./Images/tuto_app_06.jpg)
-
-Les fichiers convertis sont regroupés dans ce dossier.
-
-Un fichier d'état :
-
-```text
-.sailu_state.json
-```
-
-permet également de conserver des informations sur les conversions déjà réalisées.
-
-![Résultat final de la conversion](./Images/tuto_app_final.jpg)
-
-**Important :** les fichiers originaux `.media` et `.info` sont conservés afin de ne pas perdre les données enregistrées par la caméra.
-
----
-
-# 8. Reverse engineering matériel
-
-Après l'analyse logicielle, nous avons décidé d'étudier directement le matériel.
-
-L'objectif est de comprendre ce qui se trouve à l'intérieur de la caméra et d'identifier les composants qui permettent son fonctionnement.
-
-![Vue générale de la carte électronique](./Images/carte_mere.jpg)
-
-Cette étape permet de passer d'une simple utilisation du produit à une compréhension de son architecture électronique.
-
-## Pourquoi démonter le matériel ?
-
-L'analyse matérielle peut permettre de découvrir :
-
-- Le processeur principal.
-- Les composants de mémoire.
-- Les interfaces de communication.
-- Les circuits d'alimentation.
-- Les connecteurs des différents périphériques.
-- Les points de test présents sur le circuit imprimé.
-
-L'identification des composants constitue également une étape importante pour comprendre le firmware et le système embarqué.
-
-## Identification de la carte
+<p align="center">
+  <img src="./Images/carte_mere.jpg" alt="Carte électronique de la caméra" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/carte_mere_01.jpeg" alt="Première face de la carte mère" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/carte_mere_02.jpeg" alt="Seconde face de la carte mère" width="85%">
+</p>
 
 Le circuit imprimé présente notamment le marquage :
 
-```text
-NX-202207-V1.0.7
-```
-
-Nous avons réalisé plusieurs observations et relevés visuels afin de documenter les différents éléments de la carte.
-
-## Documentation recto-verso du PCB
-
-Afin de documenter correctement le circuit imprimé, les deux faces de la carte sont présentées côte à côte.
-
-| Face 1 du PCB | Face 2 du PCB |
-|:---:|:---:|
-| ![Première face de la carte mère](./Images/carte_mere_01.jpeg) | ![Seconde face de la carte mère](./Images/carte_mere_02.jpeg) |
-
-Cette présentation permet de comparer les différentes faces du circuit imprimé et de mieux comprendre l'organisation des composants.
+`NX-202207-V1.0.7`
 
 ---
 
@@ -756,7 +587,7 @@ Cette présentation permet de comparer les différentes faces du circuit imprim�
 
 L'étude de la carte mère permet d'identifier plusieurs zones fonctionnelles.
 
-## Face alimentation et connectique
+## 9.1 Connectique et alimentation
 
 Les marquages observés comprennent notamment :
 
@@ -772,20 +603,17 @@ Les marquages observés comprennent notamment :
 
 Ces identifications sont basées sur les marquages présents sur la carte et restent à confirmer électriquement lorsque nécessaire.
 
-## Face processeur et stockage
-
-Les principaux éléments étudiés sont :
+## 9.2 Processeur et stockage
 
 | Élément | Identification |
 |---|---|
-| SoC | Ingenic T31, à confirmer |
-| Mémoire Flash | Composant SPI à identifier précisément |
+| SoC | Ingenic T31, famille à confirmer |
+| Mémoire Flash | GigaDevice GD25Q127C détectée |
+| Capacité mémoire | 128 Mbits / 16 Mo |
 | Lecteur | MicroSD |
-| LED | Connecteur W_LED |
-| Connectique | Connecteur CUT |
-| Zones de test | Points de mesure et de débogage |
+| Connectique | Connecteurs et points de test |
 
-## Le processeur Ingenic T31
+## 9.3 Le SoC Ingenic
 
 L'Ingenic T31 est une famille de systèmes sur puce destinée notamment aux applications de vidéo embarquée.
 
@@ -797,9 +625,17 @@ L'identification de ce composant est importante pour comprendre :
 - Le fonctionnement du firmware.
 - Les possibilités d'analyse logicielle.
 
-**Attention :** l'identification du SoC de notre exemplaire reste à confirmer par la lecture de ses références physiques.
+L'identification exacte du SoC de notre exemplaire doit être confirmée par ses références physiques.
 
-## Outillage électronique
+## 9.4 Le module Wi-Fi
+
+La zone du module Wi-Fi a été repérée sur la carte.
+
+Cette observation est importante pour étudier la compatibilité éventuelle avec un firmware alternatif.
+
+La piste du module Airoha ATBM603x est étudiée dans le cadre de la configuration OpenIPC.
+
+## 9.5 Outillage électronique
 
 Pour documenter et étudier les composants, nous disposons notamment de différents adaptateurs et accessoires de test.
 
@@ -810,17 +646,25 @@ Pour documenter et étudier les composants, nous disposons notamment de différe
 | Adaptateur ZIF | Adaptation et maintien de composants |
 | Adaptateur PCB 2×4 broches | Interface de connexion |
 
-Ces équipements font partie de notre environnement d'expérimentation électronique.
+<p align="center">
+  <img src="./Images/pince.jpeg" alt="Pince de test électronique" width="45%">
+  <img src="./Images/adap_support.jpeg" alt="Support de composant" width="45%">
+</p>
+
+<p align="center">
+  <img src="./Images/adap_bcb_4_broche.jpeg" alt="Adaptateur PCB quatre broches" width="45%">
+  <img src="./Images/support_teste.jpeg" alt="Support de test électronique" width="45%">
+</p>
 
 ---
 
-# 10. Firmware et système embarqué
+# 10. Analyse du système embarqué
 
 Une caméra connectée ne se limite pas à son circuit électronique.
 
 Elle embarque également un environnement logiciel permettant de gérer les différents composants.
 
-Cet environnement est généralement constitué de plusieurs couches :
+Cet environnement peut être constitué de plusieurs couches :
 
 ```text
          CAMÉRA CONNECTÉE
@@ -845,7 +689,7 @@ Cet environnement est généralement constitué de plusieurs couches :
            MATÉRIEL / SoC
 ```
 
-## Ce que nous cherchons à comprendre
+## 10.1 Ce que nous cherchons à comprendre
 
 Notre travail porte notamment sur :
 
@@ -859,339 +703,24 @@ Notre travail porte notamment sur :
 
 L'utilisation d'un système Linux embarqué est une hypothèse de travail qui doit être confirmée par l'analyse du firmware.
 
-## Solutions alternatives étudiées
+## 10.2 Solutions alternatives étudiées
 
-Nous nous intéressons également à des projets permettant de mieux comprendre les systèmes de caméras IP.
+Nous nous intéressons à plusieurs projets permettant de mieux comprendre les systèmes de caméras IP.
 
 | Projet | Description |
 |---|---|
-| [OpenIPC](https://openipc.org/) | Projet de firmware ouvert pour certaines caméras IP |
-| [Thingino](https://thingino.com/) | Projet de firmware alternatif pour certains matériels embarqués |
+| OpenIPC | Projet de firmware ouvert pour certaines caméras IP |
+| Thingino | Projet de firmware alternatif pour certains matériels embarqués |
 
 Ces projets constituent des pistes d'étude.
 
-Leur compatibilité avec la Sanilu BF002 n'est pas établie.
+Leur compatibilité avec la Sanilu BF002 doit être vérifiée.
 
-L'objectif est d'abord de documenter précisément le matériel et de comprendre son fonctionnement avant d'envisager une éventuelle alternative logicielle.
+Les expérimentations de reprogrammation sont documentées dans le dernier chapitre.
 
 ---
 
-# 11. Guide de lecture, sauvegarde et flashage du firmware
-
-## Projet Uncaged — PIAF
-
-Ce chapitre documente les recherches menées autour de la mémoire Flash SPI de la carte mère `NX-202207-V1.0.7` de la caméra Sanilu BF002.
-
-L'objectif est d'étudier les possibilités de lecture, de sauvegarde du firmware d'origine et, à terme, d'installation d'un firmware libre compatible avec le matériel.
-
-Les projets OpenIPC et Thingino font partie des solutions étudiées.
-
-**Important :** cette documentation décrit une démarche expérimentale. La présence d'un processeur Ingenic T31, la référence exacte de la mémoire Flash et la compatibilité des firmwares doivent être confirmées sur l'exemplaire étudié. Aucune compatibilité avec OpenIPC ou Thingino n'est considérée comme acquise.
-
-## 11.1 Objectif et architecture matérielle
-
-La carte électronique étudiée porte le marquage :
-
-```text
-NX-202207-V1.0.7
-```
-
-Le travail porte sur l'identification de ses principaux composants et de sa mémoire non volatile.
-
-La mémoire Flash SPI peut contenir plusieurs éléments essentiels au fonctionnement de la caméra :
-
-- Le bootloader.
-- Le noyau du système.
-- Le système de fichiers.
-- Les paramètres de configuration.
-- Les données propres au matériel.
-
-Une sauvegarde complète permet de conserver une copie du contenu d'origine avant toute expérimentation.
-
-L'enjeu est de comprendre l'organisation de la mémoire avant d'envisager une modification logicielle.
-
-## 11.2 Matériel et logiciels étudiés
-
-| Équipement | Utilisation |
-|---|---|
-| Carte Sanilu BF002 | Matériel cible de l'étude |
-| Programmateur CH341A | Programmateur USB pour mémoires compatibles |
-| Pince SOIC8 / SOP8 | Interface de test pour mémoire |
-| Câble nappe 8 conducteurs | Liaison entre la pince et l'adaptateur |
-| Adaptateur PCB 2×4 broches | Interface de connexion |
-| Support ZIF | Maintien d'un composant compatible |
-| Support OTS-16-03 | Adaptation de certains composants |
-| PC sous Linux | Environnement de travail |
-| PC sous Windows | Environnement de travail alternatif |
-| flashrom | Outil de lecture et de programmation compatible |
-| NeoProgrammer | Logiciel de programmation sous Windows |
-| AsProgrammer | Autre logiciel de programmation sous Windows |
-
-La référence du composant mémoire doit être identifiée avant de choisir la configuration logicielle et matérielle.
-
-## 11.3 Sécurité et précautions matérielles
-
-La programmation d'une mémoire Flash nécessite de connaître précisément les caractéristiques électriques du composant.
-
-Une mauvaise connexion ou une tension incorrecte peut endommager définitivement la mémoire ou la carte électronique.
-
-Les points suivants sont indispensables :
-
-**Alimentation de la carte**
-
-La batterie et le câble USB-C doivent être déconnectés avant toute intervention sur la mémoire.
-
-La carte ne doit pas être alimentée simultanément par son alimentation normale et par le programmateur.
-
-**Tension logique**
-
-La tension de fonctionnement de la mémoire doit être vérifiée à partir de sa référence et de sa documentation technique.
-
-Le niveau de 3,3 V mentionné dans nos recherches ne doit pas être considéré comme universel pour toutes les puces Flash.
-
-Certains programmateurs CH341A peuvent présenter des différences de conception et de tension sur leurs lignes de données.
-
-Il faut vérifier la compatibilité électrique de l'ensemble du matériel avant toute connexion.
-
-**Risques électriques**
-
-Une mauvaise orientation ou un mauvais contact peut provoquer un court-circuit ou une alimentation incorrecte.
-
-Toute intervention doit être réalisée avec un équipement adapté, un environnement antistatique et un encadrement technique approprié.
-
-**Sauvegarde**
-
-Le firmware d'origine doit être sauvegardé avant toute tentative de modification.
-
-Une seule lecture ne suffit pas à démontrer l'intégrité d'une sauvegarde.
-
-**Compatibilité**
-
-Un firmware destiné à un autre modèle de caméra utilisant un processeur similaire n'est pas nécessairement compatible.
-
-La référence du SoC, la mémoire Flash, le capteur d'image, les périphériques et la disposition des partitions doivent être étudiés.
-
-## 11.4 Identification de la mémoire Flash
-
-La première phase des recherches consiste à identifier précisément le composant mémoire présent sur la carte mère.
-
-Les informations à relever comprennent :
-
-| Information | Objectif |
-|---|---|
-| Fabricant | Identifier le constructeur de la mémoire |
-| Référence | Déterminer le modèle exact |
-| Capacité | Connaître la taille disponible |
-| Boîtier | Identifier le format physique |
-| Tension | Vérifier les caractéristiques électriques |
-| Interface | Confirmer la compatibilité SPI |
-| Documentation | Retrouver la fiche technique officielle |
-
-Des fabricants tels que Winbond ou GigaDevice commercialisent notamment des mémoires Flash SPI.
-
-Les références `W25Q64` et `W25Q128` sont citées comme exemples de composants possibles, et non comme identification confirmée de la mémoire présente sur notre caméra.
-
-## 11.5 Lecture et sauvegarde du firmware d'origine
-
-La lecture de la mémoire constitue une étape essentielle de l'étude.
-
-L'objectif est d'obtenir une image binaire du contenu de la mémoire Flash.
-
-Cette sauvegarde, appelée *dump*, permet de conserver une copie de référence pour les analyses ultérieures.
-
-La démarche documentaire prévoit :
-
-1. Identifier la référence exacte de la mémoire.
-2. Vérifier la compatibilité du programmateur et des interfaces.
-3. Effectuer une première lecture.
-4. Enregistrer le résultat dans un fichier binaire.
-5. Réaliser une seconde lecture indépendante.
-6. Comparer les deux fichiers.
-7. Conserver les sauvegardes dans plusieurs emplacements.
-
-Exemples de noms de fichiers utilisés pour organiser les sauvegardes :
-
-```text
-firmware_origine_01.bin
-firmware_origine_02.bin
-```
-
-### Vérification de l'intégrité
-
-La comparaison des empreintes cryptographiques permet de vérifier que les deux sauvegardes contiennent les mêmes données.
-
-Sous Linux :
-
-```bash
-sha256sum firmware_origine_01.bin
-sha256sum firmware_origine_02.bin
-```
-
-Sous Windows PowerShell :
-
-```powershell
-Get-FileHash .\firmware_origine_01.bin -Algorithm SHA256
-Get-FileHash .\firmware_origine_02.bin -Algorithm SHA256
-```
-
-Les deux empreintes SHA-256 doivent être identiques.
-
-Dans le cas contraire, l'intégrité des sauvegardes n'est pas démontrée et l'analyse doit être suspendue jusqu'à obtention de lectures cohérentes.
-
-La sauvegarde d'origine doit être conservée dans un emplacement sécurisé, séparé du matériel étudié.
-
-## 11.6 Étude des firmwares libres
-
-Deux projets sont particulièrement intéressants dans le cadre de nos recherches.
-
-### OpenIPC
-
-[Site officiel OpenIPC](https://openipc.org/)
-
-OpenIPC est un projet communautaire proposant des solutions de firmware ouvert pour certaines caméras IP.
-
-Le projet vise notamment à donner davantage de contrôle sur les systèmes embarqués et leur fonctionnement.
-
-Pour notre étude, les points à vérifier sont :
-
-- La prise en charge du SoC réellement présent.
-- La compatibilité avec le capteur d'image.
-- La prise en charge du stockage.
-- La gestion des interfaces réseau.
-- La compatibilité du matériel périphérique.
-- La méthode de récupération après un échec de démarrage.
-
-### Thingino
-
-[Site officiel Thingino](https://thingino.com/)
-
-Thingino est un autre projet de firmware alternatif destiné à certains matériels de vidéosurveillance et systèmes embarqués.
-
-Il constitue une piste d'étude complémentaire.
-
-Les recherches portent sur :
-
-- Les processeurs compatibles.
-- Les architectures matérielles prises en charge.
-- Les pilotes disponibles.
-- Les fonctionnalités vidéo.
-- Les interfaces réseau.
-- Les possibilités de personnalisation.
-
-### Comparaison des projets
-
-| Critère | OpenIPC | Thingino |
-|---|---|---|
-| Type de projet | Firmware ouvert | Firmware alternatif |
-| Domaine | Caméras IP | Caméras et systèmes embarqués compatibles |
-| Compatibilité T31 | À vérifier selon la cible | À vérifier selon la cible |
-| Compatibilité BF002 | Non démontrée | Non démontrée |
-| Documentation | Site et dépôt du projet | Site et dépôt du projet |
-| État dans Uncaged | Étude | Étude |
-
-**La présence d'un processeur similaire ne suffit pas à garantir la compatibilité d'un firmware.**
-
-## 11.7 Préparation et validation d'une image firmware
-
-Avant toute tentative de modification, une image firmware doit être vérifiée.
-
-Les informations importantes sont :
-
-- La cible matérielle exacte.
-- La famille du processeur.
-- La capacité de la mémoire.
-- Le format de l'image.
-- La disposition des partitions.
-- La présence des éléments de démarrage.
-- Les éventuelles données propres au capteur et à la connectivité.
-
-Les capacités de 8 Mo et 16 Mo sont mentionnées uniquement comme exemples.
-
-| Capacité nominale | Taille correspondante |
-|---|---:|
-| 8 Mio | 8 388 608 octets |
-| 16 Mio | 16 777 216 octets |
-
-La taille du fichier ne garantit pas sa compatibilité.
-
-Une image peut avoir la bonne taille tout en contenant un bootloader, un noyau ou des partitions incompatibles avec la carte.
-
-Les données de configuration d'origine doivent également être identifiées et préservées lorsque la documentation du projet concerné l'exige.
-
-Aucune image ne doit être considérée comme adaptée uniquement parce qu'elle est destinée à un Ingenic T31.
-
-## 11.8 Réécriture et vérification de la mémoire
-
-La réécriture du firmware constitue une opération distincte de la lecture.
-
-Elle ne doit être envisagée qu'après :
-
-- L'identification confirmée du matériel.
-- La sauvegarde vérifiée du contenu d'origine.
-- La validation de la compatibilité logicielle.
-- La vérification des caractéristiques électriques.
-- L'identification des conditions de récupération en cas d'échec.
-
-Les opérations de programmation de mémoire comportent généralement trois phases :
-
-| Phase | Signification |
-|---|---|
-| Erase | Effacement de la mémoire |
-| Write | Écriture des données |
-| Verify | Comparaison entre les données attendues et les données enregistrées |
-
-Une vérification réussie confirme la correspondance des données écrites avec l'image fournie. Elle ne garantit pas, à elle seule, que la caméra démarrera correctement.
-
-La procédure de flashage sur la Sanilu BF002 reste expérimentale et ne doit pas être présentée comme une opération validée tant qu'un essai complet et documenté n'a pas été réalisé.
-
-## 11.9 Contrôle après intervention
-
-Après toute intervention matérielle, plusieurs éléments doivent être contrôlés avant de remettre le matériel en fonctionnement :
-
-- L'état physique de la carte.
-- L'absence de connecteurs ou de composants endommagés.
-- Le retrait de tous les accessoires de programmation.
-- La conformité du remontage.
-- La disponibilité d'une méthode documentée de diagnostic.
-
-Un éventuel premier démarrage doit être observé à partir d'interfaces connues et documentées.
-
-Les interfaces série UART, lorsqu'elles sont identifiées, peuvent contribuer à l'analyse du démarrage.
-
-La détection réseau peut également être étudiée lorsque le firmware prend en charge les interfaces correspondantes.
-
-Une interface web ne doit pas être considérée comme accessible tant que le démarrage et la configuration réseau n'ont pas été vérifiés.
-
-## 11.10 Checklist de validation
-
-| Statut | Point de contrôle | Condition de validation |
-|---|---|---|
-| [ ] | Identification de la mémoire | Référence exacte relevée |
-| [ ] | Caractéristiques électriques | Compatibilité documentée |
-| [ ] | Alimentation | Batterie et USB-C déconnectés pendant l'intervention |
-| [ ] | Programmateur | Compatibilité vérifiée |
-| [ ] | Sauvegarde initiale | Premier dump conservé |
-| [ ] | Seconde sauvegarde | Deuxième dump indépendant |
-| [ ] | Intégrité | Empreintes SHA-256 identiques |
-| [ ] | Identification du SoC | Référence physique confirmée |
-| [ ] | Firmware alternatif | Compatibilité matérielle documentée |
-| [ ] | Capacité mémoire | Taille et organisation vérifiées |
-| [ ] | Données d'origine | Configuration et informations nécessaires préservées |
-| [ ] | Validation finale | Démarrage et fonctionnement documentés |
-
-## État actuel des recherches
-
-Le travail sur le firmware est une partie exploratoire du projet Uncaged.
-
-Les étapes de documentation matérielle et d'identification des composants constituent des prérequis.
-
-La sauvegarde de référence, l'identification complète des partitions et la validation de la compatibilité d'un firmware alternatif doivent être documentées avant de considérer une installation comme réalisée.
-
-L'objectif est de privilégier une démarche reproductible, mesurable et respectueuse du matériel étudié.
-
----
-
-# 12. Technologies utilisées
+# 11. Technologies utilisées
 
 Uncaged utilise plusieurs outils issus de domaines différents.
 
@@ -1219,25 +748,21 @@ Uncaged utilise plusieurs outils issus de domaines différents.
 | Qwen | Analyse et interprétation visuelle selon la variante utilisée |
 | Vision multimodale | Compréhension des images |
 | Prompt engineering | Définition des consignes d'analyse |
-| YOLO | Piste complémentaire pour la détection spécialisée d'objets |
+| YOLO | Piste complémentaire pour la détection spécialisée |
 
 ## Électronique et analyse
 
 | Outil / composant | Utilisation |
 |---|---|
-| Pince SOIC8 / SOP8 | Interface de test pour mémoire |
-| Support SOP16 | Support de composants |
-| Adaptateur ZIF | Adaptation et maintien de composants |
-| Adaptateur PCB 2×4 | Interface de connexion |
-| CH341A | Programmateur USB pour mémoires compatibles |
-| flashrom | Outil de lecture et programmation |
-| NeoProgrammer | Logiciel de programmation sous Windows |
-| AsProgrammer | Logiciel de programmation sous Windows |
+| CH341A | Programmateur USB utilisé pendant les expérimentations |
+| NeoProgrammer | Lecture et écriture de mémoire |
+| GD25Q127C | Mémoire Flash identifiée |
 | Éditeur hexadécimal | Analyse des données binaires |
+| Adaptateurs électroniques | Connexion et test des composants |
 
 ---
 
-# 13. Difficultés et enseignements
+# 12. Difficultés et enseignements
 
 Un projet de recherche ne se déroule pas toujours comme prévu.
 
@@ -1245,14 +770,15 @@ Plusieurs difficultés ont été rencontrées au cours des expérimentations.
 
 | Difficulté | Travail réalisé |
 |---|---|
-| Fichiers `.media` illisibles | Analyse de leur structure et identification du flux vidéo |
+| Fichiers .media illisibles | Analyse de leur structure et identification du flux vidéo |
 | Conversion vidéo complexe | Développement de SAILU Converter |
 | Grande quantité de données | Automatisation du traitement |
 | Erreurs FFmpeg | Analyse des paramètres et des flux |
 | Déclenchements inutiles | Étude des faux positifs |
 | Identification des composants | Observation et documentation de la carte |
 | Firmware propriétaire | Recherche et analyse de l'environnement embarqué |
-| Compatibilité des firmwares alternatifs | Étude des architectures et des composants requis |
+| Identification de la mémoire | Comparaison des références et du SPI ID |
+| Première vérification incorrecte | Nouvelle tentative et comparaison réussie |
 
 ## Ce que nous avons appris
 
@@ -1264,12 +790,12 @@ Ces expérimentations nous ont permis de mieux comprendre plusieurs domaines :
 - Les possibilités et les limites des modèles multimodaux.
 - Les difficultés liées à la reconnaissance visuelle.
 - L'organisation d'un système électronique embarqué.
-- Les principes de conservation et de sauvegarde des firmwares.
-- La méthodologie de recherche technique.
+- Les contraintes liées aux mémoires Flash.
+- La nécessité de vérifier les résultats après chaque opération.
 
 ---
 
-# 14. Perspectives
+# 13. Perspectives
 
 Uncaged est un projet évolutif.
 
@@ -1277,58 +803,52 @@ Certaines fonctionnalités sont déjà expérimentées, tandis que d'autres néc
 
 ## Travaux réalisés et expérimentés
 
-- [x] Étude de la caméra Sanilu BF002.
-- [x] Observation et classement des fichiers `.media`.
-- [x] Identification du codec H.265 / HEVC.
-- [x] Premiers essais de récupération vidéo.
-- [x] Développement de SAILU Converter V4.
-- [x] Automatisation de la conversion par lots.
-- [x] Expérimentations d'analyse visuelle avec Qwen.
-- [x] Étude des faux positifs.
-- [x] Documentation photographique de la carte électronique.
+- Étude de la caméra Sanilu BF002.
+- Observation et classement des fichiers `.media`.
+- Identification du codec H.265 / HEVC.
+- Premiers essais de récupération vidéo.
+- Développement de SAILU Converter V4.
+- Automatisation de la conversion par lots.
+- Expérimentations d'analyse visuelle avec Qwen.
+- Étude des faux positifs.
+- Documentation photographique de la carte électronique.
+- Sauvegarde du firmware d'origine.
+- Expérimentations d'écriture et de vérification d'une image OpenIPC.
 
-## Recherches en cours ou à approfondir
+## Recherches à approfondir
 
-- [ ] Identification définitive des composants électroniques.
-- [ ] Confirmation du SoC et de son architecture.
-- [ ] Analyse approfondie du firmware.
-- [ ] Identification précise de la mémoire Flash.
-- [ ] Étude des communications réseau.
-- [ ] Vérification de la compatibilité avec un firmware alternatif.
-- [ ] Amélioration de la chaîne de reconnaissance des oiseaux.
-- [ ] Évaluation de la fiabilité des identifications.
-- [ ] Structuration d'une base de données d'observations.
-- [ ] Automatisation complète du traitement des vidéos.
-- [ ] Documentation des sauvegardes du firmware d'origine.
-- [ ] Évaluation des possibilités offertes par OpenIPC et Thingino.
+- Identification définitive des composants électroniques.
+- Confirmation du SoC et de son architecture.
+- Analyse approfondie du firmware.
+- Validation fonctionnelle du démarrage OpenIPC.
+- Étude des communications réseau.
+- Validation de la compatibilité du Wi-Fi.
+- Amélioration de la chaîne de reconnaissance des oiseaux.
+- Évaluation de la fiabilité des identifications.
+- Structuration d'une base de données d'observations.
 
 ## Notre vision
 
 À terme, nous souhaitons construire un environnement permettant de :
 
-1. Récupérer automatiquement les enregistrements.
-2. Convertir les vidéos sans dépendre de l'application propriétaire.
-3. Analyser les images avec une intelligence artificielle locale.
-4. Identifier les oiseaux avec une fiabilité mesurable.
-5. Conserver et exploiter les observations.
-6. Mieux comprendre le fonctionnement du matériel.
-7. Étudier les possibilités d'utilisation d'un firmware libre compatible.
-
-Le but est de construire une solution cohérente, documentée et évolutive.
+- Récupérer automatiquement les enregistrements.
+- Convertir les vidéos sans dépendre de l'application propriétaire.
+- Analyser les images avec une intelligence artificielle locale.
+- Identifier les oiseaux avec une fiabilité mesurable.
+- Conserver et exploiter les observations.
+- Maîtriser autant que possible le fonctionnement du matériel.
 
 ---
 
-# 15. Équipe
+# 14. Équipe
 
 Uncaged est développé dans le cadre du projet PIAF au lycée Louis de Cormontaigne de Metz.
 
-## Matthieu Farcot
+### Matthieu Farcot
 
 **Développeur senior et responsable du projet**
 
-Lycée Louis de Cormontaigne — Metz.
-
-## Moadh Kamel
+### Moadh Kamel
 
 **Développeur junior — Élève de première Bac Pro CIEL**
 
@@ -1336,13 +856,13 @@ Participation au développement des outils, à l'analyse technique, à l'expéri
 
 ---
 
-# 16. Documentation, licence et crédits
+# 15. Documentation et licence
 
 ## Licence
 
 Ce projet est distribué sous licence :
 
-**GNU Affero General Public License v3.0 (AGPL-3.0-only)**
+**GNU Affero General Public License v3.0 — AGPL-3.0-only**
 
 Cette licence permet notamment de consulter, modifier et redistribuer le code dans les conditions définies par la licence.
 
@@ -1358,14 +878,15 @@ Retrouvez le texte complet :
 |---|---|
 | Nom | Uncaged |
 | Projet associé | PIAF |
-| Établissement | Lycée Louis de Cormontaigne – Metz |
+| Établissement | Lycée Louis de Cormontaigne — Metz |
 | Année | 2026 |
 | Domaine | Intelligence artificielle et ingénierie inversée |
 | Langage principal | Python |
 | Traitement vidéo | FFmpeg |
-| Intelligence artificielle | Qwen |
+| IA | Qwen |
+| Firmware alternatif étudié | OpenIPC |
 | Licence | AGPL-3.0-only |
-| Identifiant SPDX | `AGPL-3.0-only` |
+| Identifiant SPDX | AGPL-3.0-only |
 
 ## Remerciements
 
@@ -1375,8 +896,609 @@ Nous remercions également les communautés open source qui partagent leurs conn
 
 ---
 
-**UNCAGED — Notre matériel. Notre code. Notre liberté.**
+# 16. Reprogrammation de la caméra : du firmware propriétaire à OpenIPC
 
-*Comprendre la technologie, ne plus la subir.*
+<p align="center">
+  <img src="./Images/jour2_01_carte_mere_recto_verso.jpg" alt="Carte mère de la caméra Sanilu BF002" width="85%">
+</p>
 
-![Logo officiel Uncaged](./Images/uncaged.jpg)
+### Lecture de la mémoire Flash · Sauvegarde du firmware · Écriture d'OpenIPC · Vérification
+
+Cette dernière partie documente les sessions de reprogrammation de la caméra Sanilu BF002, menées dans le cadre du projet Uncaged / PIAF.
+
+Après l'étude des fichiers vidéo, le développement de SAILU Converter et l'analyse de la carte électronique, nous avons voulu aller plus loin : étudier directement la mémoire contenant le firmware de la caméra.
+
+L'objectif était de sauvegarder le firmware propriétaire, d'étudier les possibilités d'un firmware alternatif et d'expérimenter OpenIPC.
+
+> **Objectif :** comprendre le fonctionnement du firmware d'origine et étudier la possibilité de remplacer l'environnement logiciel propriétaire par une solution alternative.
+
+<p align="center">
+  <a href="https://openipc.org/">
+    <img src="https://img.shields.io/badge/Firmware-OpenIPC-00ADD8?logo=openipc&logoColor=white" alt="OpenIPC">
+  </a>
+  <img src="https://img.shields.io/badge/Logiciel-NeoProgrammer%202.2.0.10-2E86AB" alt="NeoProgrammer">
+  <img src="https://img.shields.io/badge/Programmeur-CH341A-orange" alt="CH341A">
+  <img src="https://img.shields.io/badge/Mémoire-GigaDevice%2016Mo-FFC107" alt="GigaDevice">
+  <img src="https://img.shields.io/badge/SoC-Ingenic%20T31%20family-8B5CF6" alt="Ingenic">
+</p>
+
+## 16.1 Matériel et logiciels utilisés
+
+| Équipement | Rôle |
+|---|---|
+| Caméra Sanilu BF002 | Matériel cible |
+| Carte mère NX-202207-V1.0.7 | Circuit électronique étudié |
+| Programmeur CH341A | Interface USB de programmation SPI |
+| Pince de test SOIC8 | Interface de connexion |
+| PC Windows | Poste de travail |
+| NeoProgrammer 2.2.0.10 | Logiciel de lecture, écriture et vérification |
+| OpenIPC | Firmware alternatif étudié |
+
+### Vérification du programmeur
+
+Avant les opérations, le programmeur est observé dans le Gestionnaire de périphériques Windows.
+
+<p align="center">
+  <img src="./Images/jour1_08_gestionnaire_peripheriques.jpg" alt="Gestionnaire de périphériques" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_09_gestionnaire_peripheriques_interface.jpg" alt="Interface du gestionnaire de périphériques" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_10_gestionnaire_peripheriques_perifs.jpg" alt="Périphériques détectés" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_13_gestionnaire_peripheriques.jpg" alt="Vue complète du gestionnaire de périphériques" width="85%">
+</p>
+
+## 16.2 Identification de la mémoire Flash
+
+La mémoire Flash est un composant essentiel de la caméra.
+
+Elle conserve notamment les données du firmware et les éléments nécessaires au fonctionnement du système embarqué.
+
+Lors de nos recherches, NeoProgrammer a identifié une mémoire de la famille GigaDevice GD25Q128.
+
+### Caractéristiques relevées
+
+| Paramètre | Valeur |
+|---|---|
+| Référence détectée | GD25Q127C [3.3V] |
+| Fabricant | GigaDevice |
+| SPI ID relevé | `C84018` |
+| Famille | GD25Q128 |
+| Type | SPI NOR |
+| Capacité | 128 Mbits |
+| Taille | 16 Mo |
+| Taille en octets | 16 777 216 |
+| Tension logique | 3,3 V |
+
+La référence détectée et le SPI ID ont servi à sélectionner la famille de mémoire correspondante dans NeoProgrammer.
+
+<p align="center">
+  <img src="./Images/jour2_14_identification_gd25q127c.jpg" alt="Identification de la mémoire GD25Q127C" width="85%">
+</p>
+
+### Recherche de la référence
+
+<p align="center">
+  <img src="./Images/jour1_03_identification_puce_spi_id_C84018.jpg" alt="Identification du SPI ID" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_11_recherche_puce_spi.jpg" alt="Recherche de la mémoire SPI" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_12_recherche_puce_spi_2.jpg" alt="Résultats de recherche SPI" width="85%">
+</p>
+
+Une piste de recherche I²C a également été étudiée avant de retenir la mémoire SPI NOR.
+
+<p align="center">
+  <img src="./Images/jour2_09_recherche_puce_i2c.jpg" alt="Recherche d'une référence I2C" width="85%">
+</p>
+
+## 16.3 Jour 1 — 10 décembre : sauvegarde et premières expérimentations
+
+La première journée a principalement été consacrée à l'identification de la mémoire, à la lecture du firmware d'origine et à l'étude des premières images OpenIPC.
+
+### Lecture du firmware d'origine
+
+**14:17:02 — Lecture complète : succès.**
+
+Une lecture complète de la mémoire principale a été réalisée.
+
+| Mesure | Valeur |
+|---|---|
+| Taille lue | 16 777 216 octets |
+| Durée | 00:02:19.736 |
+| CRC32 du dump d'origine | `0x04735A77` |
+| Résultat | Succès |
+
+Ce dump constitue la sauvegarde de référence du firmware propriétaire.
+
+Il est important de le conserver afin de disposer d'une référence pour les analyses et les éventuelles opérations de restauration.
+
+<p align="center">
+  <img src="./Images/jour1_02_lecture_firmware_origine_succes.jpg" alt="Lecture du firmware d'origine réussie" width="85%">
+</p>
+
+### Observation du buffer
+
+<p align="center">
+  <img src="./Images/jour1_01_neoprogrammer_buffer.jpg" alt="Buffer mémoire du firmware d'origine" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_11_neoprogrammer_buffer.jpg" alt="Buffer mémoire — détail" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_12_neoprogrammer_buffer.jpg" alt="Buffer mémoire — deuxième détail" width="85%">
+</p>
+
+### Première configuration OpenIPC
+
+Une première configuration a été étudiée pour une cible Ingenic T31A avec une mémoire NOR de 8 Mo.
+
+| Paramètre | Valeur |
+|---|---|
+| Cible | Ingenic T31A |
+| Mémoire configurée | NOR 8 Mo |
+| Layout | 8MB / 5MB rootfs |
+| Version | Lite |
+| Image étudiée | `openipc-t31a-nor-lite-8mb.bin` |
+
+Cette première configuration a permis d'explorer les possibilités offertes par le générateur de guide OpenIPC.
+
+<p align="center">
+  <img src="./Images/jour1_06_openipc_installation_guide_t31a.jpg" alt="Guide d'installation OpenIPC T31A" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_07_openipc_flash_bootloader_shell.jpg" alt="Documentation OpenIPC relative au flashage" width="85%">
+</p>
+
+### Première écriture expérimentale
+
+**14:33:53 — Première écriture : succès indiqué par NeoProgrammer.**
+
+| Mesure | Valeur |
+|---|---|
+| Image | `openipc-t31a-nor-lite-8mb.bin` |
+| Taille | 8 388 608 octets |
+| CRC32 de l'image | `0xD9063527` |
+| Durée | 00:01:28.042 |
+
+<p align="center">
+  <img src="./Images/jour1_04_ecriture_openipc_t31a_lite_8mb.jpg" alt="Première expérimentation OpenIPC T31A" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_05_ecriture_succes_verification.jpg" alt="Résultat de la première écriture" width="85%">
+</p>
+
+Cette première expérimentation a ensuite conduit à poursuivre l'identification du matériel et à revoir la configuration de la cible.
+
+## 16.4 Jour 2 — 11 décembre : identification et nouvelle configuration
+
+La deuxième journée a été consacrée à l'étude plus approfondie de la carte électronique, à l'identification de la mémoire et à la préparation d'une nouvelle configuration.
+
+### Observation de la carte
+
+<p align="center">
+  <img src="./Images/jour2_01_carte_mere_recto_verso.jpg" alt="Carte mère recto verso" width="85%">
+</p>
+
+La zone du module Wi-Fi a également été repérée.
+
+<p align="center">
+  <img src="./Images/jour2_06_zone_module_wifi.jpg" alt="Zone du module Wi-Fi" width="85%">
+</p>
+
+Cette observation a permis d'orienter les recherches de compatibilité vers la piste Airoha ATBM603x.
+
+Cette compatibilité reste à confirmer par un test fonctionnel.
+
+### Configuration OpenIPC T31X
+
+La configuration étudiée a ensuite évolué vers une cible T31X avec une mémoire NOR de 16 Mo.
+
+| Paramètre | Valeur |
+|---|---|
+| Image étudiée | `openipc-t31x-atbm603x-A.bin` |
+| Taille | 16 777 216 octets |
+| Cible | Ingenic T31X |
+| Mémoire | NOR 16 Mo |
+| Layout | 16MB / 10MB rootfs |
+| Version | Ultimate |
+| Module Wi-Fi visé | Airoha ATBM603x |
+
+<p align="center">
+  <img src="./Images/jour2_05_openipc_configuration_t31x_ultimate.jpg" alt="Configuration OpenIPC T31X Ultimate" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_03_openipc_choix_rootfs.jpg" alt="Choix du layout rootfs" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_04_openipc_choix_source_fichiers.jpg" alt="Choix de la source des fichiers" width="85%">
+</p>
+
+La communauté OpenIPC a également été consultée pour approfondir les recherches.
+
+<p align="center">
+  <img src="./Images/jour2_02_openipc_communaute.jpg" alt="Communauté OpenIPC" width="85%">
+</p>
+
+## 16.5 Difficultés rencontrées pendant la session
+
+Plusieurs problèmes ont été observés pendant les expérimentations.
+
+| Difficulté | Observation |
+|---|---|
+| Détection 24C01 | Mauvaise sélection de famille de mémoire |
+| `Buffer size not equal to IC size` | Taille du buffer incompatible avec la référence sélectionnée |
+| `La puce ne répond pas` | Communication instable avec la mémoire |
+| Lecture en `FF FF` | Données non exploitables lors de l'essai |
+| Erreur de comparaison à `0x09` | Première vérification non concluante |
+
+### Erreur de détection 24C01
+
+<p align="center">
+  <img src="./Images/jour2_07_erreur_detection_24c01.jpg" alt="Erreur de détection 24C01" width="85%">
+</p>
+
+### Erreur de communication avec la mémoire
+
+<p align="center">
+  <img src="./Images/jour2_15_erreur_puce_ne_repond_pas.jpg" alt="La puce ne répond pas" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_19_memoire_effacee_deconnexion.jpg" alt="Observation d'une mémoire non lue et d'une déconnexion" width="85%">
+</p>
+
+### Différentes observations du buffer
+
+<p align="center">
+  <img src="./Images/jour2_08_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_10_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer — deuxième observation" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_13_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer — troisième observation" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_16_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer — quatrième observation" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_17_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer — cinquième observation" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_18_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer — sixième observation" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_20_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer — septième observation" width="85%">
+</p>
+
+Ces difficultés ont montré l'importance de l'identification correcte de la mémoire et de la fiabilité des résultats obtenus.
+
+## 16.6 Écriture de l'image OpenIPC T31X
+
+Après les recherches et les essais précédents, une nouvelle image a été préparée pour la configuration T31X.
+
+**09:45:47 — Écriture de l'image : succès indiqué par NeoProgrammer.**
+
+| Mesure | Valeur |
+|---|---|
+| Image | `openipc-t31x-atbm603x-A.bin` |
+| Taille | 16 777 216 octets |
+| CRC32 de l'image | `0xAF2B69BD` |
+| Durée d'écriture | 00:02:01.204 |
+| Résultat | Succès indiqué par le logiciel |
+
+<p align="center">
+  <img src="./Images/jour2_21_ecriture_t31x_crc32.jpg" alt="Écriture T31X et CRC32" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_22_ecriture_t31x_succes.jpg" alt="Écriture T31X réussie" width="85%">
+</p>
+
+## 16.7 Vérification de l'écriture
+
+La vérification est une étape essentielle.
+
+Un message indiquant que l'écriture est terminée ne suffit pas à confirmer que les données présentes dans la mémoire correspondent exactement à l'image attendue.
+
+Il faut également comparer les données.
+
+### Première vérification
+
+**09:49:28 — Première comparaison : échec.**
+
+Une erreur de comparaison a été signalée à l'adresse :
+
+`0x00000009`
+
+| Élément | Valeur |
+|---|---|
+| Adresse | `0x00000009` |
+| Device | `0x00` |
+| Buffer | `0x43` |
+| Résultat | Échec de comparaison |
+
+<p align="center">
+  <img src="./Images/jour2_23_erreur_verification_0x09.jpg" alt="Première erreur de vérification à l'offset 0x09" width="85%">
+</p>
+
+Cette première vérification n'était donc pas concluante.
+
+### Nouvelle tentative
+
+Une nouvelle tentative a ensuite été réalisée.
+
+<p align="center">
+  <img src="./Images/jour2_24_reessai_verification.jpg" alt="Nouvelle tentative de vérification" width="85%">
+</p>
+
+### Vérification finale
+
+**Vers 10:00 — Vérification finale : succès.**
+
+| Mesure | Valeur |
+|---|---|
+| Durée | 00:02:19.575 |
+| Résultat | Succès |
+| Correspondance | Vérification réussie |
+
+<p align="center">
+  <img src="./Images/jour2_25_verification_en_cours.jpg" alt="Vérification finale en cours" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_26_verification_succes.jpg" alt="Vérification finale réussie" width="85%">
+</p>
+
+> **Résultat :** la comparaison finale réalisée par NeoProgrammer a été indiquée comme réussie.
+>
+> Cela valide la correspondance des données lors de la vérification.
+>
+> **Cela ne prouve pas encore que la caméra démarre correctement avec ce firmware.** Le démarrage, le réseau, le Wi-Fi et le fonctionnement vidéo restent à tester et à documenter.
+
+## 16.8 Récapitulatif des opérations
+
+| Date | Opération | Résultat | Détail |
+|---|---|---|---|
+| 10/12 | Lecture du firmware d'origine | Succès | CRC32 `0x04735A77` |
+| 10/12 | Première écriture T31A 8 Mo | Succès indiqué | CRC32 `0xD9063527` |
+| 11/12 | Identification de la mémoire | Référence identifiée | GD25Q127C / famille GD25Q128 |
+| 11/12 | Écriture OpenIPC T31X 16 Mo | Succès indiqué | CRC32 `0xAF2B69BD` |
+| 11/12 | Première vérification | Échec | Écart à `0x09` |
+| 11/12 | Nouvelle tentative | Succès | Vérification finale réussie |
+
+### Bilan
+
+- Le firmware propriétaire d'origine a été lu et sauvegardé.
+- La mémoire Flash a été identifiée comme appartenant à la famille GigaDevice GD25Q128.
+- Plusieurs configurations OpenIPC ont été étudiées.
+- Une image T31X de 16 Mo a été écrite.
+- Une première comparaison a échoué.
+- Une nouvelle vérification a ensuite été indiquée comme réussie.
+
+## 16.9 Étapes suivantes
+
+La vérification mémoire constitue une étape importante, mais le travail n'est pas terminé.
+
+Les prochaines étapes sont :
+
+- [ ] Vérifier le démarrage de la caméra.
+- [ ] Observer les messages de démarrage si une interface de diagnostic est disponible.
+- [ ] Vérifier la détection réseau.
+- [ ] Vérifier l'accès à l'interface OpenIPC.
+- [ ] Tester le fonctionnement du capteur vidéo.
+- [ ] Étudier la compatibilité du module Wi-Fi.
+- [ ] Vérifier les flux vidéo.
+- [ ] Documenter les résultats fonctionnels.
+- [ ] Conserver plusieurs copies du dump d'origine.
+
+Ces étapes permettront de déterminer si l'image écrite est réellement compatible avec le matériel.
+
+## 16.10 Galerie des expérimentations
+
+Cette galerie rassemble les photographies des deux journées de travail.
+
+Les images documentent les observations, les essais, les erreurs rencontrées et les résultats obtenus.
+
+### Jour 1 — 10 décembre 2026
+
+<p align="center">
+  <img src="./Images/jour1_01_neoprogrammer_buffer.jpg" alt="Préparation du buffer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_02_lecture_firmware_origine_succes.jpg" alt="Lecture du firmware original" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_03_identification_puce_spi_id_C84018.jpg" alt="Identification SPI ID" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_04_ecriture_openipc_t31a_lite_8mb.jpg" alt="Première écriture OpenIPC" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_05_ecriture_succes_verification.jpg" alt="Résultat de la première écriture" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_06_openipc_installation_guide_t31a.jpg" alt="Guide OpenIPC" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_07_openipc_flash_bootloader_shell.jpg" alt="Documentation OpenIPC" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_08_gestionnaire_peripheriques.jpg" alt="Gestionnaire de périphériques" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_09_gestionnaire_peripheriques_interface.jpg" alt="Interface du gestionnaire" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_10_gestionnaire_peripheriques_perifs.jpg" alt="Périphériques" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_11_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_12_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer — détail" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour1_13_gestionnaire_peripheriques.jpg" alt="Gestionnaire de périphériques" width="85%">
+</p>
+
+### Jour 2 — 11 décembre 2026
+
+<p align="center">
+  <img src="./Images/jour2_01_carte_mere_recto_verso.jpg" alt="Carte mère recto verso" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_02_openipc_communaute.jpg" alt="Communauté OpenIPC" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_03_openipc_choix_rootfs.jpg" alt="Choix rootfs" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_04_openipc_choix_source_fichiers.jpg" alt="Choix des fichiers source" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_05_openipc_configuration_t31x_ultimate.jpg" alt="Configuration T31X Ultimate" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_06_zone_module_wifi.jpg" alt="Zone du module Wi-Fi" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_07_erreur_detection_24c01.jpg" alt="Erreur de détection 24C01" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_08_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_09_recherche_puce_i2c.jpg" alt="Recherche I2C" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_10_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_11_recherche_puce_spi.jpg" alt="Recherche SPI" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_12_recherche_puce_spi_2.jpg" alt="Recherche SPI — deuxième vue" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_13_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_14_identification_gd25q127c.jpg" alt="Identification GD25Q127C" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_15_erreur_puce_ne_repond_pas.jpg" alt="Erreur de communication avec la puce" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_16_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_17_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_18_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_19_memoire_effacee_deconnexion.jpg" alt="Observation de la mémoire et déconnexion" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_20_neoprogrammer_buffer.jpg" alt="Buffer NeoProgrammer" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_21_ecriture_t31x_crc32.jpg" alt="Écriture T31X et CRC32" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_22_ecriture_t31x_succes.jpg" alt="Écriture T31X réussie" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_23_erreur_verification_0x09.jpg" alt="Erreur de vérification à l'adresse 0x09" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_24_reessai_verification.jpg" alt="Nouvelle tentative de vérification" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_25_verification_en_cours.jpg" alt="Vérification en cours" width="85%">
+</p>
+
+<p align="center">
+  <img src="./Images/jour2_26_verification_succes.jpg" alt="Vérification finale réussie" width="85%">
+</p>
+
+---
+
+<p align="center">
+  <img src="./Images/uncaged.jpg" alt="Logo Uncaged" width="320">
+</p>
+
+<p align="center">
+  <strong>UNCAGED — PIAF</strong><br>
+  Lycée Louis de Cormontaigne · Metz
+</p>
+
+<p align="center">
+  <strong>Notre matériel. Notre code. Notre liberté.</strong><br>
+  Comprendre la technologie, ne plus la subir.
+</p>
+
+<p align="center">
+  <sub>Made with curiosity, code and a little bit of hacking.</sub>
+</p>
